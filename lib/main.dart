@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'app_colors.dart';
@@ -273,8 +274,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final ScrollController _scrollController = ScrollController();
-  final GlobalKey _learningSectionKey = GlobalKey();
   int _selectedNavigation = 0;
 
   static const _background = AppColors.background;
@@ -296,11 +295,33 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => ModuleHubScreen(progress: widget.progress, kind: kind),
       ),
     );
-    if (mounted) setState(() => _selectedNavigation = 0);
+    if (mounted) setState(() => _selectedNavigation = 1);
   }
 
   Future<void> _switchChild() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Start a new child?'),
+        content: const Text(
+          'Learning progress on this device belongs to the current child. '
+          'Starting a new child clears it.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Start fresh'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
     await widget.progress.clearProfile();
+    await widget.progress.resetProgress();
     if (!mounted) return;
     Navigator.pushReplacement(
       context,
@@ -308,27 +329,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _goToTop() {
-    setState(() => _selectedNavigation = 0);
-    _scrollController.animateTo(
-      0,
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeOutCubic,
-    );
-  }
-
-  void _goToLessons() {
-    setState(() => _selectedNavigation = 1);
-    final target = _learningSectionKey.currentContext;
-    if (target != null) {
-      Scrollable.ensureVisible(
-        target,
-        duration: const Duration(milliseconds: 350),
-        curve: Curves.easeOutCubic,
-        alignment: 0.04,
-      );
-    }
-  }
+  void _goToLessons() => setState(() => _selectedNavigation = 1);
 
   Future<void> _showLearningPreferences() async {
     var voiceEnabled = widget.progress.voiceEnabled;
@@ -472,7 +473,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _showProfile() async {
-    setState(() => _selectedNavigation = 3);
     final profile = widget.progress.profile;
     final name = profile?.name ?? 'Friend';
     final avatar = profile?.avatar ?? '🐼';
@@ -546,7 +546,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 10),
               AutiButton(
-                label: 'Change child profile',
+                label: 'Start a new child',
                 icon: Icons.switch_account_rounded,
                 showLabel: true,
                 onPressed: () {
@@ -563,138 +563,608 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: _background,
+      body: SafeArea(
+        child: IndexedStack(
+          index: _selectedNavigation,
+          children: [
+            _BrandHome(onStart: () => setState(() => _selectedNavigation = 1)),
+            _LearnView(
+              progress: widget.progress,
+              onOpen: _open,
+              onProfile: _showProfile,
+              onExplore: _goToLessons,
+            ),
+            _ProfileView(
+              progress: widget.progress,
+              onPreferences: _showLearningPreferences,
+              onChangeChild: _switchChild,
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: AutiBottomNavigationBar(
+        selectedIndex: _selectedNavigation,
+        onSelected: (index) => setState(() => _selectedNavigation = index),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- home tab
+
+/// The first thing a child sees. A calm, animated AutiLearn title instead of
+/// a second dashboard: the lesson list now lives only on the Learn tab.
+class _BrandHome extends StatefulWidget {
+  final VoidCallback onStart;
+  const _BrandHome({required this.onStart});
+
+  @override
+  State<_BrandHome> createState() => _BrandHomeState();
+}
+
+class _BrandHomeState extends State<_BrandHome> with TickerProviderStateMixin {
+  late final AnimationController _intro = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2200),
+  )..forward();
+
+  late final AnimationController _float = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 7),
+  )..repeat();
+
+  static const _title = 'AutiLearn';
+  static const _palette = [
+    AppColors.primaryDark,
+    Color(0xFFE07A3F),
+    Color(0xFF2F8F6B),
+    Color(0xFF8B5CF6),
+    Color(0xFF3D8BFD),
+    Color(0xFFE07A3F),
+    Color(0xFF2F8F6B),
+    Color(0xFF8B5CF6),
+    AppColors.primaryDark,
+  ];
+
+  @override
   void dispose() {
-    _scrollController.dispose();
+    _intro.dispose();
+    _float.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final progress = widget.progress;
+    return LayoutBuilder(builder: (context, constraints) {
+      final isTablet = constraints.maxWidth >= 700;
+      final titleSize = isTablet ? 66.0 : 47.0;
+      return Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    const Color(0xFFFDF7EC),
+                    AppColors.background,
+                    const Color(0xFFEFF3FF),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          AnimatedBuilder(
+            animation: _float,
+            builder: (context, _) => Stack(
+              children: [
+                _FloatDot(
+                    left: 26,
+                    top: 110,
+                    size: 30,
+                    color: AppColors.softBlue,
+                    phase: .0,
+                    t: _float.value),
+                _FloatDot(
+                    right: 30,
+                    top: 170,
+                    size: 20,
+                    color: AppColors.sunshine,
+                    phase: .3,
+                    t: _float.value),
+                _FloatDot(
+                    left: 40,
+                    bottom: 170,
+                    size: 36,
+                    color: const Color(0xFFEADFFF),
+                    phase: .55,
+                    t: _float.value),
+                _FloatDot(
+                    right: 46,
+                    bottom: 110,
+                    size: 22,
+                    color: const Color(0xFFD8F7E3),
+                    phase: .8,
+                    t: _float.value),
+              ],
+            ),
+          ),
+          Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedBuilder(
+                    animation: Listenable.merge([_intro, _float]),
+                    builder: (context, _) => Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i < _title.length; i++)
+                          _titleLetter(i, titleSize),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Learn at your own pace.',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.mutedText,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  const BuddyAvatar(size: 118),
+                  const SizedBox(height: 6),
+                  const Text(
+                    "Let's learn together.",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.text,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Semantics(
+                    button: true,
+                    label: 'Start learning',
+                    child: Material(
+                      color: AppColors.primaryDark,
+                      shape: const CircleBorder(),
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: widget.onStart,
+                        child: SizedBox(
+                          width: 88,
+                          height: 88,
+                          child: Container(
+                            margin: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                  color: Colors.white.withValues(alpha: .45),
+                                  width: 2),
+                            ),
+                            child: const Icon(Icons.play_arrow_rounded,
+                                color: Colors.white, size: 48),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Tap to begin',
+                    style: TextStyle(fontSize: 12, color: AppColors.mutedText),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+    });
+  }
+
+  Widget _titleLetter(int i, double size) {
+    final start = 0.08 + i * 0.07;
+    final t = ((_intro.value - start) / 0.45).clamp(0.0, 1.0);
+    final eased = Curves.easeOutBack.transform(t);
+    final bob = math.sin(_float.value * 2 * math.pi + i * 0.45) * 2.4;
+    return Transform.translate(
+      offset: Offset(0, (1 - eased) * 22 + bob),
+      child: Transform.scale(
+        scale: 0.85 + 0.15 * eased,
+        child: Opacity(
+          opacity: t.clamp(0.0, 1.0),
+          child: Text(
+            _title[i],
+            style: TextStyle(
+              fontSize: size,
+              height: 1,
+              letterSpacing: -1,
+              fontWeight: FontWeight.w900,
+              color: _palette[i % _palette.length],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FloatDot extends StatelessWidget {
+  final double? left, right, top, bottom;
+  final double size;
+  final Color color;
+  final double phase;
+  final double t;
+
+  const _FloatDot({
+    this.left,
+    this.right,
+    this.top,
+    this.bottom,
+    required this.size,
+    required this.color,
+    required this.phase,
+    required this.t,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned(
+      left: left,
+      right: right,
+      top: top,
+      bottom: bottom,
+      child: Transform.translate(
+        offset: Offset(0, math.sin((t + phase) * 2 * math.pi) * 7),
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: .55),
+            shape: BoxShape.circle,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// --------------------------------------------------------------- learn tab
+
+class _LearnView extends StatelessWidget {
+  final ProgressRepository progress;
+  final ValueChanged<ModuleHubKind> onOpen;
+  final VoidCallback onProfile;
+  final VoidCallback onExplore;
+
+  const _LearnView({
+    required this.progress,
+    required this.onOpen,
+    required this.onProfile,
+    required this.onExplore,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final profile = progress.profile;
     final avatar = profile?.avatar ?? '🐼';
+    final firstName = profile?.firstName ?? 'Friend';
     final alphabetStars = progress.starsFor(LearningModule.alphabet);
     final numberStars = progress.starsFor(LearningModule.numbers);
     final shapesStars = progress.starsFor(LearningModule.shapesColours);
     final animalsStars = progress.starsFor(LearningModule.animals);
-    final totalStars = progress.totalStars;
-    final firstName = profile?.firstName ?? 'Friend';
 
-    return Scaffold(
-      backgroundColor: _background,
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final isTablet = constraints.maxWidth >= 700;
-            final horizontalPadding = isTablet ? 32.0 : 20.0;
-            final contentWidth = isTablet ? 720.0 : 620.0;
-
-            return Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: contentWidth),
-                child: SingleChildScrollView(
-                  controller: _scrollController,
-                  padding: EdgeInsets.fromLTRB(
-                    horizontalPadding,
-                    isTablet ? 26 : 18,
-                    horizontalPadding,
-                    28,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _DashboardHeader(
-                        name: firstName,
-                        avatar: avatar,
-                        onProfileTap: _showProfile,
-                      ),
-                      const SizedBox(height: 22),
-                      _WelcomeLearningBanner(
-                        onExplore: _goToLessons,
-                      ),
-                      const SizedBox(height: 18),
-                      _ProgressSummaryCard(stars: totalStars),
-                      const SizedBox(height: 28),
-                      Container(
-                        key: _learningSectionKey,
-                        child: const _SectionHeading(
-                          title: 'Choose a lesson',
-                          subtitle: 'Pick one topic to start learning.',
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      _HorizontalLearningCard(
-                        title: 'Alphabet',
-                        subtitle: 'Learn letters A to Z.',
-                        buttonLabel: 'Start Alphabet',
-                        imageAsset: 'assets/learning_elements/29.png',
-                        background: AppColors.alphabetSurface,
-                        accent: AppColors.alphabetAccent,
-                        progressLabel: alphabetStars > 0 ? '$alphabetStars stars' : null,
-                        onTap: () => _open(ModuleHubKind.alphabet),
-                      ),
-                      const SizedBox(height: 12),
-                      _HorizontalLearningCard(
-                        title: 'Numbers',
-                        subtitle: 'Learn numbers and counting.',
-                        buttonLabel: 'Start Numbers',
-                        imageAsset: 'assets/learning_elements/33.png',
-                        background: AppColors.numbersSurface,
-                        accent: AppColors.numbersAccent,
-                        progressLabel: numberStars > 0 ? '$numberStars stars' : null,
-                        onTap: () => _open(ModuleHubKind.numbers),
-                      ),
-                      const SizedBox(height: 12),
-                      _HorizontalLearningCard(
-                        title: 'Shapes & Colours',
-                        subtitle: 'Explore simple shapes and colours.',
-                        buttonLabel: 'Start Exploring',
-                        imageAsset: 'assets/learning_elements/74.png',
-                        background: AppColors.shapesSurface,
-                        accent: AppColors.shapesAccent,
-                        progressLabel: shapesStars > 0 ? '$shapesStars stars' : null,
-                        onTap: () => _open(ModuleHubKind.shapes),
-                      ),
-                      const SizedBox(height: 12),
-                      _HorizontalLearningCard(
-                        title: 'Animals',
-                        subtitle: 'Meet animals and hear their sounds.',
-                        buttonLabel: 'Explore Animals',
-                        imageAsset: 'assets/learning_elements/62.png',
-                        background: AppColors.animalsSurface,
-                        accent: AppColors.animalsAccent,
-                        progressLabel: animalsStars > 0 ? '$animalsStars stars' : null,
-                        onTap: () => _open(ModuleHubKind.animals),
-                      ),
-                      const SizedBox(height: 20),
-                      const Center(
-                        child: Text(
-                          'You can learn at your own pace.',
-                          style: TextStyle(
-                            color: Color(0xFF8A8492),
-                            fontSize: 12,
-                          ),
-                        ),
-                      ),
-                    ],
+    return LayoutBuilder(builder: (context, constraints) {
+      final isTablet = constraints.maxWidth >= 700;
+      final horizontalPadding = isTablet ? 32.0 : 20.0;
+      final contentWidth = isTablet ? 720.0 : 620.0;
+      return Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: contentWidth),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              horizontalPadding,
+              isTablet ? 26 : 18,
+              horizontalPadding,
+              28,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _DashboardHeader(
+                  name: firstName,
+                  avatar: avatar,
+                  onProfileTap: onProfile,
+                ),
+                const SizedBox(height: 22),
+                _WelcomeLearningBanner(onExplore: onExplore),
+                const SizedBox(height: 18),
+                _ProgressSummaryCard(stars: progress.totalStars),
+                const SizedBox(height: 28),
+                const _SectionHeading(
+                  title: 'Choose a lesson',
+                  subtitle: 'Pick one topic to start learning.',
+                ),
+                const SizedBox(height: 14),
+                _HorizontalLearningCard(
+                  title: 'Alphabet',
+                  subtitle: 'Learn letters A to Z.',
+                  buttonLabel: 'Start Alphabet',
+                  imageAsset: 'assets/learning_elements/29.png',
+                  background: AppColors.alphabetSurface,
+                  accent: AppColors.alphabetAccent,
+                  progressLabel:
+                      alphabetStars > 0 ? '$alphabetStars stars' : null,
+                  onTap: () => onOpen(ModuleHubKind.alphabet),
+                ),
+                const SizedBox(height: 12),
+                _HorizontalLearningCard(
+                  title: 'Numbers',
+                  subtitle: 'Learn numbers and counting.',
+                  buttonLabel: 'Start Numbers',
+                  imageAsset: 'assets/learning_elements/33.png',
+                  background: AppColors.numbersSurface,
+                  accent: AppColors.numbersAccent,
+                  progressLabel: numberStars > 0 ? '$numberStars stars' : null,
+                  onTap: () => onOpen(ModuleHubKind.numbers),
+                ),
+                const SizedBox(height: 12),
+                _HorizontalLearningCard(
+                  title: 'Shapes & Colours',
+                  subtitle: 'Explore simple shapes and colours.',
+                  buttonLabel: 'Start Exploring',
+                  imageAsset: 'assets/learning_elements/74.png',
+                  background: AppColors.shapesSurface,
+                  accent: AppColors.shapesAccent,
+                  progressLabel: shapesStars > 0 ? '$shapesStars stars' : null,
+                  onTap: () => onOpen(ModuleHubKind.shapes),
+                ),
+                const SizedBox(height: 12),
+                _HorizontalLearningCard(
+                  title: 'Animals',
+                  subtitle: 'Meet animals and hear their sounds.',
+                  buttonLabel: 'Explore Animals',
+                  imageAsset: 'assets/learning_elements/62.png',
+                  background: AppColors.animalsSurface,
+                  accent: AppColors.animalsAccent,
+                  progressLabel: animalsStars > 0 ? '$animalsStars stars' : null,
+                  onTap: () => onOpen(ModuleHubKind.animals),
+                ),
+                const SizedBox(height: 20),
+                const Center(
+                  child: Text(
+                    'You can learn at your own pace.',
+                    style: TextStyle(color: Color(0xFF8A8492), fontSize: 12),
                   ),
                 ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
+  }
+}
+
+// ------------------------------------------------------------- profile tab
+
+class _ProfileView extends StatelessWidget {
+  final ProgressRepository progress;
+  final VoidCallback onPreferences;
+  final VoidCallback onChangeChild;
+
+  const _ProfileView({
+    required this.progress,
+    required this.onPreferences,
+    required this.onChangeChild,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final profile = progress.profile;
+    final name = profile?.name ?? 'Friend';
+    final avatar = profile?.avatar ?? '🐼';
+    final tracedLetters = progress.tracedLetters().length;
+    final tracedNumbers = progress.tracedNumbers().length;
+    final tracedShapes = progress.tracedShapes().length;
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 620),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+          children: [
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: AppColors.border),
               ),
-            );
-          },
+              child: Row(
+                children: [
+                  Container(
+                    width: 76,
+                    height: 76,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: AppColors.softBlue,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(avatar, style: const TextStyle(fontSize: 40)),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.text)),
+                        const SizedBox(height: 3),
+                        Text(
+                          '${progress.totalStars} stars collected',
+                          style: const TextStyle(
+                              fontSize: 13, color: AppColors.mutedText),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.stars_rounded,
+                      color: Color(0xFFE2B84D), size: 30),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            const Text('Learning progress',
+                style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.text)),
+            const SizedBox(height: 4),
+            const Text('Saved on this device for this child.',
+                style: TextStyle(fontSize: 12.5, color: AppColors.mutedText)),
+            const SizedBox(height: 12),
+            _ModuleProgress(
+              icon: Icons.abc_rounded,
+              title: 'Alphabet',
+              surface: AppColors.alphabetSurface,
+              accent: AppColors.alphabetAccent,
+              learned:
+                  '${progress.seenCount(LearningModule.alphabet)} / 26 letters',
+              extra: '$tracedLetters traced',
+              stars: progress.starsFor(LearningModule.alphabet),
+            ),
+            const SizedBox(height: 10),
+            _ModuleProgress(
+              icon: Icons.pin_rounded,
+              title: 'Numbers',
+              surface: AppColors.numbersSurface,
+              accent: AppColors.numbersAccent,
+              learned:
+                  '${progress.seenCount(LearningModule.numbers)} / 11 numbers',
+              extra: '$tracedNumbers written',
+              stars: progress.starsFor(LearningModule.numbers),
+            ),
+            const SizedBox(height: 10),
+            _ModuleProgress(
+              icon: Icons.category_rounded,
+              title: 'Shapes & Colours',
+              surface: AppColors.shapesSurface,
+              accent: AppColors.shapesAccent,
+              learned:
+                  '${progress.seenCount(LearningModule.shapesColours)} / 6 shapes',
+              extra: '$tracedShapes traced',
+              stars: progress.starsFor(LearningModule.shapesColours),
+            ),
+            const SizedBox(height: 10),
+            _ModuleProgress(
+              icon: Icons.pets_rounded,
+              title: 'Animals',
+              surface: AppColors.animalsSurface,
+              accent: AppColors.animalsAccent,
+              learned:
+                  '${progress.seenCount(LearningModule.animals)} / 7 animals',
+              extra: 'Picture quiz',
+              stars: progress.starsFor(LearningModule.animals),
+            ),
+            const SizedBox(height: 22),
+            AutiButton(
+              label: 'Learning preferences',
+              icon: Icons.tune_rounded,
+              showLabel: true,
+              style: AutiButtonStyle.secondary,
+              onPressed: onPreferences,
+            ),
+            const SizedBox(height: 10),
+            AutiButton(
+              label: 'Start a new child',
+              icon: Icons.switch_account_rounded,
+              showLabel: true,
+              style: AutiButtonStyle.secondary,
+              onPressed: onChangeChild,
+            ),
+          ],
         ),
       ),
-      bottomNavigationBar: AutiBottomNavigationBar(
-        selectedIndex: _selectedNavigation,
-        onSelected: (index) {
-          if (index == 0) {
-            _goToTop();
-          } else if (index == 1) {
-            _goToLessons();
-          } else {
-            _showProfile();
-          }
-        },
+    );
+  }
+}
+
+class _ModuleProgress extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final Color surface;
+  final Color accent;
+  final String learned;
+  final String extra;
+  final int stars;
+
+  const _ModuleProgress({
+    required this.icon,
+    required this.title,
+    required this.surface,
+    required this.accent,
+    required this.learned,
+    required this.extra,
+    required this.stars,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: accent.withValues(alpha: .18)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: .75),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: accent, size: 22),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.text)),
+                const SizedBox(height: 2),
+                Text('$learned · $extra',
+                    style: const TextStyle(
+                        fontSize: 12, color: AppColors.mutedText)),
+              ],
+            ),
+          ),
+          Text(
+            '${List.filled(stars, '★').join()}${List.filled(3 - stars, '☆').join()}',
+            style: const TextStyle(fontSize: 16, color: Color(0xFFE2B84D)),
+          ),
+        ],
       ),
     );
   }

@@ -8,6 +8,7 @@ import 'features/learning_buddy/widgets/buddy_panel.dart';
 import 'features/recognition/models/stroke_data.dart';
 import 'features/recognition/models/trace_result.dart';
 import 'features/recognition/services/trace_evaluator.dart';
+import 'features/tracing/stroke_hints.dart';
 
 /// Trace the digits 0-10. Each number is shown with the same number of
 /// fruit, so the child counts what they are about to write.
@@ -18,7 +19,8 @@ class NumberTraceScreen extends StatefulWidget {
   State<NumberTraceScreen> createState() => _NumberTraceScreenState();
 }
 
-class _NumberTraceScreenState extends State<NumberTraceScreen> {
+class _NumberTraceScreenState extends State<NumberTraceScreen>
+    with SingleTickerProviderStateMixin {
   static const _words = [
     'zero', 'one', 'two', 'three', 'four', 'five',
     'six', 'seven', 'eight', 'nine', 'ten',
@@ -38,6 +40,9 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
   late Set<int> _traced;
   String? _feedback;
   bool _checking = false;
+  int _retries = 0;
+  late int _level;
+  late final AnimationController _hint;
 
   List<String> get _fruit => _fruits[_number % _fruits.length];
   String get _word => _words[_number];
@@ -47,6 +52,11 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
   void initState() {
     super.initState();
     _traced = widget.progress.tracedNumbers();
+    _level = widget.progress.levelFor(ProgressRepository.traceNumbersKey);
+    _hint = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 5200),
+    )..repeat();
     BuddyController.instance.load();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       BuddyController.instance.setMessage('Trace the number $_number.');
@@ -56,6 +66,7 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
 
   @override
   void dispose() {
+    _hint.dispose();
     BuddyVoice.instance.stop();
     super.dispose();
   }
@@ -66,7 +77,11 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
       _points.clear();
       _strokeStarts.clear();
       _feedback = null;
+      _retries = 0;
     });
+    _hint
+      ..reset()
+      ..repeat();
     BuddyController.instance.setMessage('Trace the number $n.');
     BuddyVoice.instance.say('Trace the number ${_words[n]}.');
   }
@@ -98,7 +113,20 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
     if (!mounted) return;
     setState(() => _checking = false);
 
+    await widget.progress.recordAttempt(
+      ProgressRepository.traceNumbersKey,
+      correct: result.verdict == TraceVerdict.great,
+      hintUsed: _level <= 1,
+      retries: _retries,
+    );
+    final decision = await widget.progress
+        .evaluateLevel(ProgressRepository.traceNumbersKey);
+    if (mounted && decision.level != _level) {
+      setState(() => _level = decision.level);
+    }
+
     if (result.verdict != TraceVerdict.great) {
+      _retries++;
       setState(() {
         _feedback = result.hasEnoughInk
             ? (result.verdict == TraceVerdict.close
@@ -114,6 +142,7 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
       return;
     }
 
+    _retries = 0;
     _traced.add(_number);
     await widget.progress.markTracedNumber(_number);
     if (!mounted) return;
@@ -278,12 +307,39 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
                                   },
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(18),
-                                    child: CustomPaint(
-                                      painter: _NumberTracePainter(
-                                          number: _number,
-                                          points: _points,
-                                          strokeStarts: _strokeStarts),
-                                      child: const SizedBox.expand(),
+                                    child: Stack(
+                                      fit: StackFit.expand,
+                                      children: [
+                                        CustomPaint(
+                                          painter: _NumberTracePainter(
+                                              number: _number,
+                                              points: _points,
+                                              strokeStarts: _strokeStarts),
+                                          child: const SizedBox.expand(),
+                                        ),
+                                        if (_level <= 1 && _points.isEmpty)
+                                          Positioned.fill(
+                                            child: IgnorePointer(
+                                              child: AnimatedBuilder(
+                                                animation: _hint,
+                                                builder: (context, _) {
+                                                  final strokes = strokesFor(
+                                                      '$_number');
+                                                  if (strokes == null) {
+                                                    return const SizedBox
+                                                        .shrink();
+                                                  }
+                                                  return CustomPaint(
+                                                    painter: StrokeHintPainter(
+                                                      strokes: strokes,
+                                                      progress: _hint.value,
+                                                    ),
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                          ),
+                                      ],
                                     ),
                                   ),
                                 );

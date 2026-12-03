@@ -52,6 +52,7 @@ class _NumbersScreenState extends State<NumbersScreen> {
   int _stars = 0;
   bool _solved = false;
   bool _finished = false;
+  late int _level;
   _Status _status = _Status.idle;
 
   int get _target => _targets[_round];
@@ -61,6 +62,7 @@ class _NumbersScreenState extends State<NumbersScreen> {
   @override
   void initState() {
     super.initState();
+    _level = widget.progress.levelFor(ProgressRepository.countKey);
     _startGame();
     Future.microtask(() => BuddyVoice.instance.say(_prompt()));
   }
@@ -116,7 +118,7 @@ class _NumbersScreenState extends State<NumbersScreen> {
     BuddyVoice.instance.say(words[_inBasket.length]);
   }
 
-  void _check() {
+  Future<void> _check() async {
     final n = _inBasket.length;
     final t = _target;
     var spoken = '';
@@ -145,6 +147,18 @@ class _NumbersScreenState extends State<NumbersScreen> {
       }
     });
     BuddyVoice.instance.say(spoken);
+
+    await widget.progress.recordAttempt(
+      ProgressRepository.countKey,
+      correct: n == t,
+      hintUsed: _level <= 1,
+      retries: _attempts - 1,
+    );
+    final decision =
+        await widget.progress.evaluateLevel(ProgressRepository.countKey);
+    if (mounted && decision.level != _level) {
+      setState(() => _level = decision.level);
+    }
   }
 
   Future<void> _next() async {
@@ -402,6 +416,11 @@ class _NumbersScreenState extends State<NumbersScreen> {
         ),
       ),
       const SizedBox(height: 12),
+      if (_level <= 1 && _inBasket.isEmpty && !_solved && !_finished)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: _DragClue(fruitAsset: _fruit[0]),
+        ),
       // Basket
       DragTarget<int>(
         onWillAcceptWithDetails: (d) => !_solved && !_inBasket.contains(d.data),
@@ -487,4 +506,124 @@ class _NumbersScreenState extends State<NumbersScreen> {
       ),
     ];
   }
+}
+
+
+/// Gentle "drag it here" clue for the first level. A finger travels from the
+/// fruit to the basket, over a dotted path, and repeats slowly.
+class _DragClue extends StatefulWidget {
+  final String fruitAsset;
+  const _DragClue({required this.fruitAsset});
+
+  @override
+  State<_DragClue> createState() => _DragClueState();
+}
+
+class _DragClueState extends State<_DragClue>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _trail = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2400),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _trail.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Image.asset(widget.fruitAsset, width: 30, height: 30),
+              const SizedBox(width: 6),
+              Expanded(
+                child: SizedBox(
+                  height: 26,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => Stack(
+                      children: [
+                        Positioned.fill(
+                          child: CustomPaint(
+                            painter: _TrailPainter(progress: _trail.value),
+                          ),
+                        ),
+                        AnimatedBuilder(
+                          animation: _trail,
+                          builder: (context, _) => Positioned(
+                            left: _trail.value * (constraints.maxWidth - 26),
+                            top: 0,
+                            child: const Icon(
+                              Icons.touch_app_rounded,
+                              size: 24,
+                              color: AppColors.primaryDark,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              const Icon(
+                Icons.shopping_basket_rounded,
+                size: 28,
+                color: AppColors.numbersAccent,
+              ),
+            ],
+          ),
+          const SizedBox(height: 2),
+          const Text(
+            'Drag a fruit into the basket.',
+            style: TextStyle(fontSize: 11, color: AppColors.mutedText),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TrailPainter extends CustomPainter {
+  final double progress;
+  _TrailPainter({required this.progress});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final y = size.height / 2;
+    final paint = Paint()
+      ..color = AppColors.primaryDark.withValues(alpha: .35)
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round;
+    const dash = 6.0;
+    const gap = 5.0;
+    for (var x = 0.0; x < size.width - 8; x += dash + gap) {
+      canvas.drawLine(Offset(x, y), Offset((x + dash).clamp(0, size.width), y), paint);
+    }
+    final tip = Offset(size.width - 4, y);
+    final arrow = Path()
+      ..moveTo(tip.dx, tip.dy)
+      ..lineTo(tip.dx - 7, tip.dy - 4)
+      ..lineTo(tip.dx - 7, tip.dy + 4)
+      ..close();
+    canvas.drawPath(arrow, Paint()..color = AppColors.primaryDark.withValues(alpha: .55));
+    canvas.drawCircle(
+      Offset(progress * (size.width - 10), y),
+      3,
+      Paint()..color = AppColors.primaryDark,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _TrailPainter old) => old.progress != progress;
 }

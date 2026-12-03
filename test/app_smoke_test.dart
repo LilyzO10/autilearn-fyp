@@ -29,6 +29,9 @@ Future<void> pumpToHome(WidgetTester tester, ProgressRepository repo) async {
   await settle(tester);
   await tester.tap(find.byIcon(Icons.play_arrow_rounded));
   await settle(tester);
+  // The home tab is the brand page now; lessons live on the Learn tab.
+  await tester.tap(find.text('Learn'));
+  await settle(tester);
 }
 
 /// The module hub is a lazy ListView; a phone-sized test surface would leave
@@ -40,6 +43,18 @@ void useTallScreen(WidgetTester tester) {
 }
 
 void main() {
+  testWidgets('the home tab shows the animated AutiLearn brand page',
+      (tester) async {
+    await tester.pumpWidget(AutiLearnApp(progress: seeded()));
+    await settle(tester);
+    await tester.tap(find.byIcon(Icons.play_arrow_rounded));
+    await settle(tester);
+
+    expect(find.text('Learn at your own pace.'), findsOneWidget);
+    expect(find.text('Tap to begin'), findsOneWidget);
+    expect(find.text('Learn'), findsOneWidget); // bottom navigation
+  });
+
   testWidgets('home dashboard greets the saved child', (tester) async {
     await pumpToHome(tester, seeded());
 
@@ -103,7 +118,10 @@ void main() {
 
   testWidgets('a fresh install starts at the welcome screen', (tester) async {
     final fresh = ProgressRepository(MemoryProgressStore());
-    await pumpToHome(tester, fresh);
+    await tester.pumpWidget(AutiLearnApp(progress: fresh));
+    await settle(tester);
+    await tester.tap(find.byIcon(Icons.play_arrow_rounded));
+    await settle(tester);
 
     expect(find.text("Hello! Let's learn together."), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);

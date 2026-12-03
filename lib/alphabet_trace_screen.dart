@@ -8,6 +8,7 @@ import 'features/learning_buddy/controllers/buddy_controller.dart';
 import 'features/recognition/models/stroke_data.dart';
 import 'features/recognition/models/trace_result.dart';
 import 'features/recognition/services/trace_evaluator.dart';
+import 'features/tracing/stroke_hints.dart';
 
 class AlphabetTraceScreen extends StatefulWidget {
   final ProgressRepository progress;
@@ -16,17 +17,22 @@ class AlphabetTraceScreen extends StatefulWidget {
   State<AlphabetTraceScreen> createState() => _AlphabetTraceScreenState();
 }
 
-class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
+class _AlphabetTraceScreenState extends State<AlphabetTraceScreen>
+    with SingleTickerProviderStateMixin {
   int _index = 0;
   final List<Offset> _points = [];
   final List<int> _strokeStarts = [];
   late Set<String> _traced;
   String? _feedback;
   bool _checking = false;
+  int _retries = 0;
+  late int _level;
+  late final AnimationController _hint;
   String get _letter => String.fromCharCode(65 + _index);
 
   @override
   void dispose() {
+    _hint.dispose();
     BuddyVoice.instance.stop();
     super.dispose();
   }
@@ -35,6 +41,11 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
   void initState() {
     super.initState();
     _traced = widget.progress.tracedLetters();
+    _level = widget.progress.levelFor(ProgressRepository.traceLettersKey);
+    _hint = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 5200),
+    )..repeat();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       BuddyController.instance.setMessage('Trace the pale letter.');
     });
@@ -45,6 +56,19 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
         _strokeStarts.clear();
         _feedback = null;
       });
+
+  void _selectLetter(int i) {
+    setState(() {
+      _index = i;
+      _points.clear();
+      _strokeStarts.clear();
+      _feedback = null;
+      _retries = 0;
+    });
+    _hint
+      ..reset()
+      ..repeat();
+  }
 
   /// Groups the flat points back into strokes, the way they were drawn.
   DrawingData _drawing() {
@@ -68,7 +92,20 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
     if (!mounted) return;
     setState(() => _checking = false);
 
+    await widget.progress.recordAttempt(
+      ProgressRepository.traceLettersKey,
+      correct: result.verdict == TraceVerdict.great,
+      hintUsed: _level <= 1,
+      retries: _retries,
+    );
+    final decision = await widget.progress
+        .evaluateLevel(ProgressRepository.traceLettersKey);
+    if (mounted && decision.level != _level) {
+      setState(() => _level = decision.level);
+    }
+
     if (result.verdict != TraceVerdict.great) {
+      _retries++;
       setState(() {
         _feedback = result.hasEnoughInk
             ? (result.verdict == TraceVerdict.close
@@ -84,6 +121,7 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
       return;
     }
 
+    _retries = 0;
     _traced.add(_letter);
     await widget.progress.markTraced(_letter);
     if (!mounted) return;
@@ -133,7 +171,7 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
                     return SizedBox(
                       width: 42, height: 42,
                       child: OutlinedButton(
-                        onPressed: () => setState(() { _index = i; _points.clear(); }),
+                        onPressed: () => _selectLetter(i),
                         style: OutlinedButton.styleFrom(
                           padding: EdgeInsets.zero,
                           backgroundColor: active ? AppColors.softBlue : Colors.white,
@@ -175,9 +213,34 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
                             },
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(18),
-                              child: CustomPaint(
-                                painter: _LetterTracePainter(letter: _letter, points: _points, strokeStarts: _strokeStarts),
-                                child: const SizedBox.expand(),
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  CustomPaint(
+                                    painter: _LetterTracePainter(letter: _letter, points: _points, strokeStarts: _strokeStarts),
+                                    child: const SizedBox.expand(),
+                                  ),
+                                  if (_level <= 1 && _points.isEmpty)
+                                    Positioned.fill(
+                                      child: IgnorePointer(
+                                        child: AnimatedBuilder(
+                                          animation: _hint,
+                                          builder: (context, _) {
+                                            final strokes = strokesFor(_letter);
+                                            if (strokes == null) {
+                                              return const SizedBox.shrink();
+                                            }
+                                            return CustomPaint(
+                                              painter: StrokeHintPainter(
+                                                strokes: strokes,
+                                                progress: _hint.value,
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                ],
                               ),
                             ),
                           );

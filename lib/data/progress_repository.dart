@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'progress_store.dart';
+import '../features/adaptive/adaptive_engine.dart';
 
 /// The four learning modules. [key] must stay stable: it is part of the
 /// on-disk keys, so renaming one silently orphans a child's progress.
@@ -130,6 +131,66 @@ class ProgressRepository {
         'traced_Numbers', current.map((n) => '$n').toList());
   }
 
+  // ------------------------------------------------------- adaptive levels
+
+  static const String traceLettersKey = 'trace_letters';
+  static const String traceNumbersKey = 'trace_numbers';
+  static const String countKey = 'count';
+  static const String matchingKey = 'matching';
+
+  int levelFor(String activity) =>
+      _store.getInt('level_$activity', 1).clamp(1, 2);
+
+  Future<void> setLevelFor(String activity, int level) async {
+    await _store.setInt('level_$activity', level.clamp(1, 2));
+    await _store.setInt('since_$activity', 0);
+  }
+
+  int attemptsSinceLevel(String activity) =>
+      _store.getInt('since_$activity', 0);
+
+  List<AttemptRecord> attemptsFor(String activity) => _store
+      .getStringList('attempts_$activity')
+      .map(AttemptRecord.decode)
+      .whereType<AttemptRecord>()
+      .toList();
+
+  /// Stores the outcome only (no drawing, no name, no time of day), keeps the
+  /// last 20, and counts attempts since the last level change.
+  Future<void> recordAttempt(
+    String activity, {
+    required bool correct,
+    bool hintUsed = false,
+    int retries = 0,
+    int responseMs = 0,
+  }) async {
+    final list = [..._store.getStringList('attempts_$activity')];
+    list.add(AttemptRecord(
+      correct: correct,
+      hintUsed: hintUsed,
+      retries: retries,
+      responseMs: responseMs,
+    ).encode());
+    while (list.length > 20) {
+      list.removeAt(0);
+    }
+    await _store.setStringList('attempts_$activity', list);
+    await _store.setInt('since_$activity', attemptsSinceLevel(activity) + 1);
+  }
+
+  /// Applies the three rules and persists a change when one is due.
+  Future<AdaptiveDecision> evaluateLevel(String activity) async {
+    final decision = const AdaptiveEngine().decide(
+      currentLevel: levelFor(activity),
+      history: attemptsFor(activity),
+      attemptsSinceChange: attemptsSinceLevel(activity),
+    );
+    if (decision.level != levelFor(activity)) {
+      await setLevelFor(activity, decision.level);
+    }
+    return decision;
+  }
+
   // -------------------------------------------------------- shape tracing
 
   Set<String> tracedShapes() =>
@@ -170,6 +231,33 @@ class ProgressRepository {
   Future<void> clearProfile() async {
     for (final key in const ['child_id', 'child_name', 'avatar', 'created_at']) {
       await _store.remove(key);
+    }
+  }
+
+  /// Wipes every learning record for the child on this device. Used only when
+  /// a parent explicitly starts a new child, after a confirmation.
+  Future<void> resetProgress() async {
+    for (final module in LearningModule.values) {
+      await _store.remove(_seenKey(module));
+      await _store.remove(_starsKey(module));
+      await _store.remove(_updatedKey(module));
+    }
+    for (final key in const [
+      'traced_Alphabet',
+      'traced_Numbers',
+      'traced_Shapes',
+    ]) {
+      await _store.remove(key);
+    }
+    for (final activity in const [
+      traceLettersKey,
+      traceNumbersKey,
+      countKey,
+      matchingKey,
+    ]) {
+      await _store.remove('attempts_$activity');
+      await _store.remove('level_$activity');
+      await _store.remove('since_$activity');
     }
   }
 
