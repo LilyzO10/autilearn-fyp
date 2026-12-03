@@ -416,7 +416,7 @@ class _NumbersScreenState extends State<NumbersScreen> {
         ),
       ),
       const SizedBox(height: 12),
-      if (_level <= 1 && _inBasket.isEmpty && !_solved && !_finished)
+      if (_level <= 1 && !_solved && !_finished)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: _DragClue(fruitAsset: _fruit[0]),
