@@ -50,9 +50,11 @@ void main() {
     await tester.tap(find.byIcon(Icons.play_arrow_rounded));
     await settle(tester);
 
-    expect(find.text('Learn at your own pace.'), findsOneWidget);
-    expect(find.text('Tap to begin'), findsOneWidget);
-    expect(find.text('Learn'), findsOneWidget); // bottom navigation
+    final semantics = tester.ensureSemantics();
+    expect(find.text('A little space. A bright beginning.'), findsOneWidget);
+    expect(find.bySemanticsLabel('AutiLearn animated title'), findsOneWidget);
+    expect(find.bySemanticsLabel('PLAY'), findsOneWidget);
+    semantics.dispose();
   });
 
   testWidgets('home dashboard greets the saved child', (tester) async {

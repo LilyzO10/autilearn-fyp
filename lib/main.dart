@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'app_colors.dart';
@@ -595,242 +594,82 @@ class _HomeScreenState extends State<HomeScreen> {
 
 // ---------------------------------------------------------------- home tab
 
-/// The first thing a child sees. A calm, animated AutiLearn title instead of
-/// a second dashboard: the lesson list now lives only on the Learn tab.
-class _BrandHome extends StatefulWidget {
+/// The child's opening page. It keeps the project's own animated AutiLearn
+/// wordmark (the GIF chosen for the app) instead of inventing a new title.
+class _BrandHome extends StatelessWidget {
   final VoidCallback onStart;
   const _BrandHome({required this.onStart});
 
   @override
-  State<_BrandHome> createState() => _BrandHomeState();
-}
-
-class _BrandHomeState extends State<_BrandHome> with TickerProviderStateMixin {
-  late final AnimationController _intro = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2200),
-  )..forward();
-
-  late final AnimationController _float = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 7),
-  )..repeat();
-
-  static const _title = 'AutiLearn';
-  static const _palette = [
-    AppColors.primaryDark,
-    Color(0xFFE07A3F),
-    Color(0xFF2F8F6B),
-    Color(0xFF8B5CF6),
-    Color(0xFF3D8BFD),
-    Color(0xFFE07A3F),
-    Color(0xFF2F8F6B),
-    Color(0xFF8B5CF6),
-    AppColors.primaryDark,
-  ];
-
-  @override
-  void dispose() {
-    _intro.dispose();
-    _float.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, constraints) {
-      final isTablet = constraints.maxWidth >= 700;
-      final titleSize = isTablet ? 66.0 : 47.0;
-      return Stack(
-        children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    const Color(0xFFFDF7EC),
-                    AppColors.background,
-                    const Color(0xFFEFF3FF),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          AnimatedBuilder(
-            animation: _float,
-            builder: (context, _) => Stack(
-              children: [
-                _FloatDot(
-                    left: 26,
-                    top: 110,
-                    size: 30,
-                    color: AppColors.softBlue,
-                    phase: .0,
-                    t: _float.value),
-                _FloatDot(
-                    right: 30,
-                    top: 170,
-                    size: 20,
-                    color: AppColors.sunshine,
-                    phase: .3,
-                    t: _float.value),
-                _FloatDot(
-                    left: 40,
-                    bottom: 170,
-                    size: 36,
-                    color: const Color(0xFFEADFFF),
-                    phase: .55,
-                    t: _float.value),
-                _FloatDot(
-                    right: 46,
-                    bottom: 110,
-                    size: 22,
-                    color: const Color(0xFFD8F7E3),
-                    phase: .8,
-                    t: _float.value),
-              ],
-            ),
-          ),
-          Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AnimatedBuilder(
-                    animation: Listenable.merge([_intro, _float]),
-                    builder: (context, _) => Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (var i = 0; i < _title.length; i++)
-                          _titleLetter(i, titleSize),
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 920),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+          child: Column(
+            children: [
+              Expanded(
+                child: Center(
+                  child: Container(
+                    width: double.infinity,
+                    constraints: const BoxConstraints(maxHeight: 390),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(color: const Color(0xFFE4E9FA)),
+                      boxShadow: const [
+                        BoxShadow(
+                            color: Color(0x102F477A),
+                            blurRadius: 22,
+                            offset: Offset(0, 8)),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    'Learn at your own pace.',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.mutedText,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  const BuddyAvatar(size: 118),
-                  const SizedBox(height: 6),
-                  const Text(
-                    "Let's learn together.",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.text,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Semantics(
-                    button: true,
-                    label: 'Start learning',
-                    child: Material(
-                      color: AppColors.primaryDark,
-                      shape: const CircleBorder(),
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: widget.onStart,
-                        child: SizedBox(
-                          width: 88,
-                          height: 88,
-                          child: Container(
-                            margin: const EdgeInsets.all(4),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                  color: Colors.white.withValues(alpha: .45),
-                                  width: 2),
-                            ),
-                            child: const Icon(Icons.play_arrow_rounded,
-                                color: Colors.white, size: 48),
+                    child: Semantics(
+                      label: 'AutiLearn animated title',
+                      image: true,
+                      child: Image.asset(
+                        'assets/ui/autilearn_title_korean.gif',
+                        fit: BoxFit.contain,
+                        gaplessPlayback: true,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const Center(
+                          child: Text(
+                            'AutiLearn',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: AppColors.primaryDark,
+                                fontSize: 42,
+                                fontWeight: FontWeight.w900),
                           ),
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    'Tap to begin',
-                    style: TextStyle(fontSize: 12, color: AppColors.mutedText),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
-        ],
-      );
-    });
-  }
-
-  Widget _titleLetter(int i, double size) {
-    final start = 0.08 + i * 0.07;
-    final t = ((_intro.value - start) / 0.45).clamp(0.0, 1.0);
-    final eased = Curves.easeOutBack.transform(t);
-    final bob = math.sin(_float.value * 2 * math.pi + i * 0.45) * 2.4;
-    return Transform.translate(
-      offset: Offset(0, (1 - eased) * 22 + bob),
-      child: Transform.scale(
-        scale: 0.85 + 0.15 * eased,
-        child: Opacity(
-          opacity: t.clamp(0.0, 1.0),
-          child: Text(
-            _title[i],
-            style: TextStyle(
-              fontSize: size,
-              height: 1,
-              letterSpacing: -1,
-              fontWeight: FontWeight.w900,
-              color: _palette[i % _palette.length],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _FloatDot extends StatelessWidget {
-  final double? left, right, top, bottom;
-  final double size;
-  final Color color;
-  final double phase;
-  final double t;
-
-  const _FloatDot({
-    this.left,
-    this.right,
-    this.top,
-    this.bottom,
-    required this.size,
-    required this.color,
-    required this.phase,
-    required this.t,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Positioned(
-      left: left,
-      right: right,
-      top: top,
-      bottom: bottom,
-      child: Transform.translate(
-        offset: Offset(0, math.sin((t + phase) * 2 * math.pi) * 7),
-        child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: .55),
-            shape: BoxShape.circle,
+              const SizedBox(height: 12),
+              const Text(
+                'A little space. A bright beginning.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: AppColors.mutedText,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 22),
+              SizedBox(
+                width: 230,
+                child: AutiButton(
+                  label: 'PLAY',
+                  icon: Icons.play_arrow_rounded,
+                  height: 60,
+                  style: AutiButtonStyle.yellow,
+                  onPressed: onStart,
+                ),
+              ),
+            ],
           ),
         ),
       ),
