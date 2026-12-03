@@ -1,0 +1,367 @@
+<Rive version="1" kind="fragment">
+    <Artboard width="400" height="400" name="Rexy" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <Shape x="200" y="372" name="Shadow" id="0:10">
+            <Ellipse width="230" height="34" originX="0.5" originY="0.5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="332E2738" name="Color"/>
+                <Feather strength="18" name="Soft"/>
+            </Fill>
+        </Shape>
+
+        <Node x="200" y="330" name="Rexy" id="0:20">
+            <Shape x="-146" y="-236" opacity="0" name="Spark L" id="0:85">
+                <Star width="26" height="26" points="5" innerRadius="0.45" cornerRadius="2" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFD166" name="C"/></Fill>
+            </Shape>
+            <Shape x="150" y="-246" opacity="0" name="Spark R" id="0:86">
+                <Star width="20" height="20" points="5" innerRadius="0.45" cornerRadius="2" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFE29A" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="-314" opacity="0" name="Spark T" id="0:87">
+                <Star width="16" height="16" points="5" innerRadius="0.45" cornerRadius="2" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFD166" name="C"/></Fill>
+            </Shape>
+            <Node x="-44" y="-208" name="Eye L" id="0:30">
+                <Shape x="9" y="-8" name="Glint" id="0:33">
+                    <Ellipse width="12" height="12" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                </Shape>
+                <Shape x="3" y="4" name="Pupil" id="0:32">
+                    <Ellipse width="28" height="32" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF2E2738" name="C"/></Fill>
+                </Shape>
+                <Shape name="White" id="0:31">
+                    <Ellipse width="56" height="62" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                </Shape>
+            </Node>
+
+            <Node x="44" y="-208" name="Eye R" id="0:40">
+                <Shape x="9" y="-8" name="Glint" id="0:43">
+                    <Ellipse width="12" height="12" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                </Shape>
+                <Shape x="3" y="4" name="Pupil" id="0:42">
+                    <Ellipse width="28" height="32" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF2E2738" name="C"/></Fill>
+                </Shape>
+                <Shape name="White" id="0:41">
+                    <Ellipse width="56" height="62" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                </Shape>
+            </Node>
+
+            <Shape x="0" y="-136" name="Tongue" id="0:56">
+                <Ellipse width="22" height="9" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFF9AA2" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="-142" name="Mouth" id="0:55">
+                <Ellipse width="44" height="20" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF3A2F3A" name="C"/></Fill>
+            </Shape>
+
+            <Shape x="-24" y="-176" name="Nostril L" id="0:53">
+                <Ellipse width="10" height="14" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF2C8B72" name="C"/></Fill>
+            </Shape>
+            <Shape x="24" y="-176" name="Nostril R" id="0:54">
+                <Ellipse width="10" height="14" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF2C8B72" name="C"/></Fill>
+            </Shape>
+
+            <Shape x="-74" y="-166" name="Cheek L" id="0:50">
+                <Ellipse width="30" height="18" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="E6F7AFAF" name="C"/></Fill>
+            </Shape>
+            <Shape x="74" y="-166" name="Cheek R" id="0:51">
+                <Ellipse width="30" height="18" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="E6F7AFAF" name="C"/></Fill>
+            </Shape>
+
+            <Shape x="0" y="-164" name="Snout" id="0:52">
+                <Ellipse width="116" height="80" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-40" endX="0" endY="40" name="G">
+                        <GradientStop colorValue="FFFFF8E4" position="0"/>
+                        <GradientStop colorValue="FFF6E3BC" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+
+            <Shape x="0" y="-194" name="Head" id="0:60">
+                <Ellipse width="198" height="168" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-84" endX="0" endY="84" name="G">
+                        <GradientStop colorValue="FF8BE7C7" position="0"/>
+                        <GradientStop colorValue="FF47B394" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+
+            <Shape x="-86" y="-258" rotation="-0.25" name="Spike L" id="0:61">
+                <Polygon width="56" height="68" points="3" cornerRadius="12" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFF2A65A" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="-284" name="Spike M" id="0:62">
+                <Polygon width="68" height="78" points="3" cornerRadius="14" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFB877" name="C"/></Fill>
+            </Shape>
+            <Shape x="86" y="-258" rotation="0.25" name="Spike R" id="0:63">
+                <Polygon width="56" height="68" points="3" cornerRadius="12" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFF2A65A" name="C"/></Fill>
+            </Shape>
+
+            <Shape x="-120" y="-104" rotation="0.35" name="Arm L" id="0:64">
+                <Ellipse width="46" height="78" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-39" endX="0" endY="39" name="G">
+                        <GradientStop colorValue="FF7FDCBE" position="0"/>
+                        <GradientStop colorValue="FF3FA98B" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+            <Shape x="120" y="-104" rotation="-0.35" name="Arm R" id="0:65">
+                <Ellipse width="46" height="78" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-39" endX="0" endY="39" name="G">
+                        <GradientStop colorValue="FF7FDCBE" position="0"/>
+                        <GradientStop colorValue="FF3FA98B" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+
+            <Shape x="0" y="-92" name="Belly" id="0:70">
+                <Ellipse width="158" height="156" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-78" endX="0" endY="78" name="G">
+                        <GradientStop colorValue="FFFFFAEC" position="0"/>
+                        <GradientStop colorValue="FFF7E7C2" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+
+            <Shape x="0" y="-92" name="Body" id="0:71">
+                <Ellipse width="238" height="208" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-104" endX="0" endY="104" name="G">
+                        <GradientStop colorValue="FF83E3C5" position="0"/>
+                        <GradientStop colorValue="FF3EA889" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+
+            <Shape x="-62" y="2" name="Foot L" id="0:72">
+                <Ellipse width="74" height="46" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFF7E7C2" name="C"/></Fill>
+            </Shape>
+            <Shape x="62" y="2" name="Foot R" id="0:73">
+                <Ellipse width="74" height="46" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFF7E7C2" name="C"/></Fill>
+            </Shape>
+
+            <Shape x="136" y="-84" rotation="-0.7" name="Tail" id="0:80">
+                <Polygon width="132" height="76" points="3" cornerRadius="22" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-38" endX="0" endY="38" name="G">
+                        <GradientStop colorValue="FF63C9A9" position="0"/>
+                        <GradientStop colorValue="FF348F75" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+        </Node>
+<LinearAnimation duration="180" loopValue="loop" name="idle" id="0:90"><KeyedObject objectId="0:20"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="330" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="326" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="330" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:80"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="-0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="-0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="-0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="-0.7" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:60"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0.015" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:30"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/><KeyFrameDouble frame="118" value="1" interpolationType="hold"/><KeyFrameDouble frame="124" value="0.08" interpolationType="hold"/><KeyFrameDouble frame="132" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:40"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/><KeyFrameDouble frame="118" value="1" interpolationType="hold"/><KeyFrameDouble frame="124" value="0.08" interpolationType="hold"/><KeyFrameDouble frame="132" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:55"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:64"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0.38" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="0.35" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:65"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="-0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="-0.38" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="-0.35" interpolationType="linear"/></KeyedProperty></KeyedObject></LinearAnimation>
+<LinearAnimation duration="90" loopValue="loop" name="speak" id="0:91"><KeyedObject objectId="0:20"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="330" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="45" value="327" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="330" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:55"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="8" value="1.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="16" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="1.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="32" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="40" value="1.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="48" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="64" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:56"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="8" value="1.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="16" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="1.3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="32" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="40" value="1.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="48" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="64" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:60"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="-0.03" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="50" value="0.03" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:30"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.88" interpolationType="hold"/><KeyFrameDouble frame="90" value="0.88" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:40"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.88" interpolationType="hold"/><KeyFrameDouble frame="90" value="0.88" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:64"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="25" value="0.58" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0.35" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:65"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="-0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="25" value="-0.58" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="-0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="-0.35" interpolationType="linear"/></KeyedProperty></KeyedObject></LinearAnimation>
+<LinearAnimation duration="100" loopValue="oneShot" name="cheer" id="0:92"><KeyedObject objectId="0:20"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="330" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="305" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="36" value="330" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="52" value="315" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="330" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="330" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:20"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="36" value="0.94" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:20"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="36" value="0.94" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:64"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="1.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.35" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:65"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="-0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="-1.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="-1.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="-0.35" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:55"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="1.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:56"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="1.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:30"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="0.75" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="0.75" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:40"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="0.75" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="0.75" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:85"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="8" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="52" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="72" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:85"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="100" value="1.4" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:85"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="52" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:85"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="52" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:86"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="14" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="26" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="76" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:86"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="100" value="-1.2" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:86"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="26" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:86"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="26" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:87"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="32" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="58" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="78" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:87"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="100" value="0.9" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:87"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="32" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="58" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:87"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="32" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="58" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject></LinearAnimation>
+    </Artboard>
+
+    <Artboard width="400" height="400" name="Bleep" id="1:2">
+        <LayoutComponentStyle name="Artboard Style" id="1:5"/>
+
+        <Shape x="200" y="374" name="Shadow" id="1:10">
+            <Ellipse width="170" height="26" originX="0.5" originY="0.5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="442E2738" name="Color"/>
+                <Feather strength="16" name="Soft"/>
+            </Fill>
+        </Shape>
+
+        <Node x="200" y="310" name="Bleep" id="1:20">
+            <Shape x="-148" y="-238" opacity="0" name="Spark L" id="1:85">
+                <Star width="24" height="24" points="5" innerRadius="0.45" cornerRadius="2" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFD166" name="C"/></Fill>
+            </Shape>
+            <Shape x="150" y="-232" opacity="0" name="Spark R" id="1:86">
+                <Star width="19" height="19" points="5" innerRadius="0.45" cornerRadius="2" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF9BF7FF" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="-296" opacity="0" name="Spark T" id="1:87">
+                <Star width="15" height="15" points="5" innerRadius="0.45" cornerRadius="2" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFD166" name="C"/></Fill>
+            </Shape>
+            <!-- eyes and smile on the visor -->
+            <Shape x="-33" y="-216" name="Eye L" id="1:30">
+                <Ellipse width="32" height="32" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF7DF6FF" name="C"/></Fill>
+            </Shape>
+            <Shape x="-33" y="-216" name="Eye glint L" id="1:31">
+                <Ellipse width="9" height="9" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+            </Shape>
+            <Shape x="33" y="-216" name="Eye R" id="1:32">
+                <Ellipse width="32" height="32" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF7DF6FF" name="C"/></Fill>
+            </Shape>
+            <Shape x="33" y="-216" name="Eye glint R" id="1:33">
+                <Ellipse width="9" height="9" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="-186" name="Smile" id="1:34">
+                <Rectangle width="30" height="7" cornerRadiusTL="3.5" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF7DF6FF" name="C"/></Fill>
+            </Shape>
+
+            <Shape x="0" y="-210" name="Visor" id="1:35">
+                <Rectangle width="152" height="94" cornerRadiusTL="40" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-47" endX="0" endY="47" name="G">
+                        <GradientStop colorValue="FF2E355C" position="0"/>
+                        <GradientStop colorValue="FF171B36" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+
+            <Shape x="0" y="-208" name="Head" id="1:36">
+                <Rectangle width="192" height="142" cornerRadiusTL="50" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-71" endX="0" endY="71" name="G">
+                        <GradientStop colorValue="FFC6D0FF" position="0"/>
+                        <GradientStop colorValue="FF8B9BFB" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+
+            <Shape x="-104" y="-206" name="Ear L" id="1:40">
+                <Rectangle width="24" height="62" cornerRadiusTL="12" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF5E6FE0" name="C"/></Fill>
+            </Shape>
+            <Shape x="104" y="-206" name="Ear R" id="1:41">
+                <Rectangle width="24" height="62" cornerRadiusTL="12" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF5E6FE0" name="C"/></Fill>
+            </Shape>
+
+            <Shape x="0" y="-266" name="Antenna" id="1:42">
+                <Rectangle width="8" height="22" cornerRadiusTL="4" originX="0.5" originY="1" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF5E6FE0" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="-288" name="Antenna ball" id="1:43">
+                <Ellipse width="24" height="24" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFD166" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="-288" name="Antenna glow" id="1:44">
+                <Ellipse width="40" height="40" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="44FFD166" name="C"/>
+                    <Feather strength="10" name="Soft"/>
+                </Fill>
+            </Shape>
+
+            <!-- chest light in front of the panel -->
+            <Shape x="0" y="-72" name="Chest light" id="1:50">
+                <Ellipse width="32" height="32" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF7DF6FF" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="-72" name="Chest glow" id="1:51">
+                <Ellipse width="58" height="58" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="447DF6FF" name="C"/>
+                    <Feather strength="12" name="Soft"/>
+                </Fill>
+            </Shape>
+
+            <Shape x="0" y="-76" name="Panel" id="1:52">
+                <Rectangle width="120" height="102" cornerRadiusTL="30" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-51" endX="0" endY="51" name="G">
+                        <GradientStop colorValue="FFFDFDFF" position="0"/>
+                        <GradientStop colorValue="FFE4E9FF" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+
+            <Shape x="-124" y="-96" rotation="0.22" name="Arm L" id="1:53">
+                <Rectangle width="34" height="64" cornerRadiusTL="17" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFA3B1FF" name="C"/></Fill>
+            </Shape>
+            <Shape x="-136" y="-58" name="Hand L" id="1:54">
+                <Ellipse width="32" height="32" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF7386F5" name="C"/></Fill>
+            </Shape>
+            <Shape x="124" y="-96" rotation="-0.22" name="Arm R" id="1:55">
+                <Rectangle width="34" height="64" cornerRadiusTL="17" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFA3B1FF" name="C"/></Fill>
+            </Shape>
+            <Shape x="136" y="-58" name="Hand R" id="1:56">
+                <Ellipse width="32" height="32" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF7386F5" name="C"/></Fill>
+            </Shape>
+
+            <Shape x="-68" y="-22" name="Bolt L1" id="1:57">
+                <Ellipse width="9" height="9" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF5E6FE0" name="C"/></Fill>
+            </Shape>
+            <Shape x="68" y="-22" name="Bolt R1" id="1:58">
+                <Ellipse width="9" height="9" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF5E6FE0" name="C"/></Fill>
+            </Shape>
+            <Shape x="-68" y="-138" name="Bolt L2" id="1:59">
+                <Ellipse width="9" height="9" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF5E6FE0" name="C"/></Fill>
+            </Shape>
+            <Shape x="68" y="-138" name="Bolt R2" id="1:69">
+                <Ellipse width="9" height="9" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF5E6FE0" name="C"/></Fill>
+            </Shape>
+
+            <Shape x="0" y="-80" name="Body" id="1:60">
+                <Rectangle width="182" height="172" cornerRadiusTL="58" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-86" endX="0" endY="86" name="G">
+                        <GradientStop colorValue="FFB2BFFF" position="0"/>
+                        <GradientStop colorValue="FF7184F3" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+
+            <Shape x="-44" y="30" rotation="3.14159" name="Jet L" id="1:61">
+                <Polygon width="34" height="56" points="3" cornerRadius="10" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-22" endX="0" endY="22" name="G">
+                        <GradientStop colorValue="FFFFE08A" position="0"/>
+                        <GradientStop colorValue="FFFF8A4C" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+            <Shape x="44" y="30" rotation="3.14159" name="Jet R" id="1:62">
+                <Polygon width="34" height="56" points="3" cornerRadius="10" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-22" endX="0" endY="22" name="G">
+                        <GradientStop colorValue="FFFFE08A" position="0"/>
+                        <GradientStop colorValue="FFFF8A4C" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="42" name="Jet glow" id="1:63">
+                <Ellipse width="150" height="40" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="77FFC46B" name="C"/>
+                    <Feather strength="18" name="Soft"/>
+                </Fill>
+            </Shape>
+        </Node>
+<LinearAnimation duration="150" loopValue="loop" name="idle" id="1:90"><KeyedObject objectId="1:20"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="310" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="75" value="304" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="150" value="310" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:30"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/><KeyFrameDouble frame="108" value="1" interpolationType="hold"/><KeyFrameDouble frame="114" value="0.08" interpolationType="hold"/><KeyFrameDouble frame="120" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:32"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/><KeyFrameDouble frame="110" value="1" interpolationType="hold"/><KeyFrameDouble frame="116" value="0.08" interpolationType="hold"/><KeyFrameDouble frame="122" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:34"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="75" value="0.85" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="150" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:50"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0.75" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="75" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="150" value="0.75" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:53"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0.22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="75" value="0.26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="150" value="0.22" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:55"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="-0.22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="75" value="-0.26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="150" value="-0.22" interpolationType="linear"/></KeyedProperty></KeyedObject></LinearAnimation>
+<LinearAnimation duration="80" loopValue="loop" name="speak" id="1:91"><KeyedObject objectId="1:20"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="310" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="40" value="307" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="310" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:34"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="8" value="2.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="16" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="2.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="32" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="40" value="2.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="48" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="2.0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="64" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:30"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.9" interpolationType="hold"/><KeyFrameDouble frame="80" value="0.9" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:32"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.9" interpolationType="hold"/><KeyFrameDouble frame="80" value="0.9" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:36"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="-0.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="50" value="0.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:53"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0.22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="25" value="0.34" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="0.22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="0.22" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:55"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="-0.22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="25" value="-0.34" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="-0.22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="-0.22" interpolationType="linear"/></KeyedProperty></KeyedObject></LinearAnimation>
+<LinearAnimation duration="100" loopValue="oneShot" name="cheer" id="1:92"><KeyedObject objectId="1:20"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="310" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="288" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="36" value="310" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="52" value="298" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="310" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="310" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:20"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1.05" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="36" value="0.95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:20"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1.05" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="36" value="0.95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:53"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0.22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.22" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:55"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="-0.22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="-1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="-1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="-0.22" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:34"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="2.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="2.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:61"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="1.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:62"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="1.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:85"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="8" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="52" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="72" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:85"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="100" value="1.3" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:85"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="52" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:85"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="52" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:86"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="14" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="26" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="76" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:86"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="100" value="-1.1" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:86"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="26" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:86"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="26" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:87"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="32" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="58" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="78" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:87"><KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="100" value="0.9" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:87"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="32" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="58" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:87"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="32" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="58" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.6" interpolationType="linear"/></KeyedProperty></KeyedObject></LinearAnimation>
+    </Artboard>
+</Rive>

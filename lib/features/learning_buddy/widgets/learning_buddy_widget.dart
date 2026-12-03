@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:rive/rive.dart' as rive;
 
 import '../models/buddy_kind.dart';
+import '../rive_buddy_config.dart';
 
 /// The animated companion. Everything is painted, so there are no image
 /// assets to load and the motion stays smooth on low-end tablets.
@@ -109,6 +111,16 @@ class _LearningBuddyViewState extends State<LearningBuddyView>
 
   @override
   Widget build(BuildContext context) {
+    return _RiveBuddy(
+      kind: widget.kind,
+      mood: widget.mood,
+      talking: widget.talking,
+      size: widget.size,
+      fallback: _paintedBuddy(context),
+    );
+  }
+
+  Widget _paintedBuddy(BuildContext context) {
     return AnimatedBuilder(
       animation: Listenable.merge([_life, _mouth, _react]),
       builder: (context, _) {
@@ -142,6 +154,67 @@ class _LearningBuddyViewState extends State<LearningBuddyView>
                 ),
               ),
             ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// The Rive version of the companion: two hand-drawn artboards with idle,
+/// speak and cheer animations. If the asset is missing or cannot be decoded,
+/// the painted buddy is used instead, so the app never shows an empty box.
+class _RiveBuddy extends StatefulWidget {
+  final BuddyKind kind;
+  final BuddyMood mood;
+  final bool talking;
+  final double size;
+  final Widget fallback;
+
+  const _RiveBuddy({
+    required this.kind,
+    required this.mood,
+    required this.talking,
+    required this.size,
+    required this.fallback,
+  });
+
+  @override
+  State<_RiveBuddy> createState() => _RiveBuddyState();
+}
+
+class _RiveBuddyState extends State<_RiveBuddy> {
+  late final Future<bool> _ready = _load();
+
+  Future<bool> _load() async {
+    if (!RiveBuddyConfig.enabled) return false;
+    try {
+      await rive.RiveFile.asset('assets/rive/buddies.riv');
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<bool>(
+      future: _ready,
+      builder: (context, snapshot) {
+        if (snapshot.data != true) return widget.fallback;
+        final artboard =
+            widget.kind == BuddyKind.rexy ? 'Rexy' : 'Bleep';
+        final animation = widget.mood == BuddyMood.celebrating
+            ? 'cheer'
+            : (widget.talking ? 'speak' : 'idle');
+        return SizedBox.square(
+          dimension: widget.size,
+          child: rive.RiveAnimation.asset(
+            'assets/rive/buddies.riv',
+            artboard: artboard,
+            animations: [animation],
+            fit: BoxFit.contain,
+            key: ValueKey('$artboard-$animation'),
           ),
         );
       },
