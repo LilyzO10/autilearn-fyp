@@ -5,6 +5,9 @@ import 'data/progress_repository.dart';
 import 'widgets/autilearn_components.dart';
 import 'features/learning_buddy/widgets/buddy_panel.dart';
 import 'features/learning_buddy/controllers/buddy_controller.dart';
+import 'features/recognition/models/stroke_data.dart';
+import 'features/recognition/models/trace_result.dart';
+import 'features/recognition/services/trace_evaluator.dart';
 
 class AlphabetTraceScreen extends StatefulWidget {
   final ProgressRepository progress;
@@ -18,6 +21,8 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
   final List<Offset> _points = [];
   final List<int> _strokeStarts = [];
   late Set<String> _traced;
+  String? _feedback;
+  bool _checking = false;
   String get _letter => String.fromCharCode(65 + _index);
 
   @override
@@ -35,17 +40,54 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
     });
   }
 
-  void _clear() => setState(() { _points.clear(); _strokeStarts.clear(); });
+  void _clear() => setState(() {
+        _points.clear();
+        _strokeStarts.clear();
+        _feedback = null;
+      });
+
+  /// Groups the flat points back into strokes, the way they were drawn.
+  DrawingData _drawing() {
+    final strokes = <List<Offset>>[];
+    for (var i = 0; i < _strokeStarts.length; i++) {
+      final start = _strokeStarts[i];
+      final end =
+          i + 1 < _strokeStarts.length ? _strokeStarts[i + 1] : _points.length;
+      if (end > start) strokes.add(_points.sublist(start, end));
+    }
+    return DrawingData(strokes);
+  }
 
   Future<void> _checkTrace() async {
-    // Records a completed practice attempt; this prototype does not grade handwriting accuracy.
-    if (_points.length < 12) {
-      BuddyVoice.instance.say('Trace the pale letter.');
+    if (_checking) return;
+    setState(() => _checking = true);
+    final result = await TraceEvaluator.instance.evaluateGlyph(
+      _drawing(),
+      _letter,
+    );
+    if (!mounted) return;
+    setState(() => _checking = false);
+
+    if (result.verdict != TraceVerdict.great) {
+      setState(() {
+        _feedback = result.hasEnoughInk
+            ? (result.verdict == TraceVerdict.close
+                ? 'Almost. Stay on the pale line.'
+                : "Let's try again. Slowly.")
+            : 'Draw the whole letter first.';
+      });
+      BuddyVoice.instance.say(result.hasEnoughInk
+          ? (result.verdict == TraceVerdict.close
+              ? 'Try again.'
+              : "Let's try again.")
+          : 'Trace the pale letter.');
       return;
     }
+
     _traced.add(_letter);
     await widget.progress.markTraced(_letter);
     if (!mounted) return;
+    setState(() => _feedback = null);
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -121,7 +163,11 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
                           return GestureDetector(
                             onPanStart: (d) {
                               final box = context.findRenderObject() as RenderBox;
-                              setState(() { _strokeStarts.add(_points.length); _points.add(box.globalToLocal(d.globalPosition)); });
+                              setState(() {
+                                _feedback = null;
+                                _strokeStarts.add(_points.length);
+                                _points.add(box.globalToLocal(d.globalPosition));
+                              });
                             },
                             onPanUpdate: (d) {
                               final box = context.findRenderObject() as RenderBox;
@@ -138,6 +184,19 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen> {
                         },
                       ),
                     ),
+                    if (_feedback != null) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        _feedback!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.3,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primaryDark,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 12),
                     Row(children: [
                       Expanded(child: AutiButton(label: 'Clear', icon: Icons.refresh_rounded,

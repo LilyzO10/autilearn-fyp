@@ -67,6 +67,7 @@ const Map<String, String> voiceClips = {
   "Let's start.": "assets/voice/0f99cc6f5106.mp3",
   "Let's start. I will help you.": "assets/voice/864ab21551df.mp3",
   "Let's start. One step at a time.": "assets/voice/aeaacf7610e6.mp3",
+  "Let's try again.": "assets/voice/6fce14b0e968.mp3",
   "Let's write.": "assets/voice/d87cdb95c9d6.mp3",
   "Let\u2019s learn letters a \u2013 e!": "assets/voice/0711fdbe342c.mp3",
   "Let\u2019s learn letters f \u2013 j!": "assets/voice/7b9b2b3735b7.mp3",

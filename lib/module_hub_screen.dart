@@ -8,6 +8,7 @@ import 'numbers_screen.dart';
 import 'number_trace_screen.dart';
 import 'number_guess_screen.dart';
 import 'matching_game_screen.dart';
+import 'shape_trace_screen.dart';
 import 'discovery_module_screen.dart';
 import 'widgets/autilearn_components.dart';
 import 'features/learning_buddy/widgets/buddy_panel.dart';
@@ -96,6 +97,12 @@ class _ModuleHubScreenState extends State<ModuleHubScreen> {
     if (mounted) setState(() {});
   }
 
+  Future<void> _openShapeTrace(BuildContext context) async {
+    await Navigator.push(context,
+        MaterialPageRoute(builder: (_) => ShapeTraceScreen(progress: progress)));
+    if (mounted) setState(() {});
+  }
+
   Future<void> _openMatching(BuildContext context) async {
     await Navigator.push(context,
         MaterialPageRoute(builder: (_) => MatchingGameScreen(progress: progress)));
@@ -180,6 +187,15 @@ class _ModuleHubScreenState extends State<ModuleHubScreen> {
                   surface: _unlocked ? _surface : const Color(0xFFF0F1F5),
                   status: _unlocked ? 'Ready to practise' : 'Complete step 01 to unlock',
                   enabled: _unlocked, onTap: () => _openPractice(context)),
+                if (kind == ModuleHubKind.shapes) ...[
+                  Center(child: Container(width: 3, height: 24,
+                    decoration: BoxDecoration(color: _accent.withValues(alpha: .35), borderRadius: BorderRadius.circular(5)))),
+                  _JourneyCard(number: '03', title: 'Trace Shapes',
+                    description: 'Follow the pale outline with your finger.',
+                    icon: Icons.gesture_rounded, accent: _accent, surface: _surface,
+                    status: 'Six shapes to trace', enabled: true,
+                    onTap: () => _openShapeTrace(context)),
+                ],
                 if (kind == ModuleHubKind.numbers) ...[
                   Center(child: Container(width: 3, height: 24,
                     decoration: BoxDecoration(color: _accent.withValues(alpha: .35), borderRadius: BorderRadius.circular(5)))),

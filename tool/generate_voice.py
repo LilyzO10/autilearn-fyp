@@ -79,6 +79,7 @@ FIXED = [
     "Nice work!",
     "You did it!",
     "Try again.",
+    "Let's try again.",
     "Almost!",
     "Look here.",
     "Listen.",

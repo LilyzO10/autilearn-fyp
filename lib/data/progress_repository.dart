@@ -130,6 +130,17 @@ class ProgressRepository {
         'traced_Numbers', current.map((n) => '$n').toList());
   }
 
+  // -------------------------------------------------------- shape tracing
+
+  Set<String> tracedShapes() =>
+      _store.getStringList('traced_Shapes').toSet();
+
+  Future<void> markTracedShape(String shape) async {
+    final current = tracedShapes();
+    if (!current.add(shape)) return;
+    await _store.setStringList('traced_Shapes', current.toList());
+  }
+
   // -------------------------------------------------------------- profile
 
   ChildProfile? get profile {

@@ -5,6 +5,9 @@ import 'data/progress_repository.dart';
 import 'widgets/autilearn_components.dart';
 import 'features/learning_buddy/controllers/buddy_controller.dart';
 import 'features/learning_buddy/widgets/buddy_panel.dart';
+import 'features/recognition/models/stroke_data.dart';
+import 'features/recognition/models/trace_result.dart';
+import 'features/recognition/services/trace_evaluator.dart';
 
 /// Trace the digits 0-10. Each number is shown with the same number of
 /// fruit, so the child counts what they are about to write.
@@ -33,6 +36,8 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
   final List<Offset> _points = [];
   final List<int> _strokeStarts = [];
   late Set<int> _traced;
+  String? _feedback;
+  bool _checking = false;
 
   List<String> get _fruit => _fruits[_number % _fruits.length];
   String get _word => _words[_number];
@@ -56,21 +61,63 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
   }
 
   void _select(int n) {
-    setState(() { _number = n; _points.clear(); _strokeStarts.clear(); });
+    setState(() {
+      _number = n;
+      _points.clear();
+      _strokeStarts.clear();
+      _feedback = null;
+    });
     BuddyController.instance.setMessage('Trace the number $n.');
     BuddyVoice.instance.say('Trace the number ${_words[n]}.');
   }
 
-  void _clear() => setState(() { _points.clear(); _strokeStarts.clear(); });
+  void _clear() => setState(() {
+        _points.clear();
+        _strokeStarts.clear();
+        _feedback = null;
+      });
+
+  DrawingData _drawing() {
+    final strokes = <List<Offset>>[];
+    for (var i = 0; i < _strokeStarts.length; i++) {
+      final start = _strokeStarts[i];
+      final end =
+          i + 1 < _strokeStarts.length ? _strokeStarts[i + 1] : _points.length;
+      if (end > start) strokes.add(_points.sublist(start, end));
+    }
+    return DrawingData(strokes);
+  }
 
   Future<void> _check() async {
-    if (_points.length < 10) {
-      BuddyController.instance.giveHint('Count, then trace.', 1);
+    if (_checking) return;
+    setState(() => _checking = true);
+    final result = await TraceEvaluator.instance.evaluateGlyph(
+      _drawing(),
+      '$_number',
+    );
+    if (!mounted) return;
+    setState(() => _checking = false);
+
+    if (result.verdict != TraceVerdict.great) {
+      setState(() {
+        _feedback = result.hasEnoughInk
+            ? (result.verdict == TraceVerdict.close
+                ? 'Almost. Stay on the pale number.'
+                : "Let's try again. Slowly.")
+            : 'Draw the whole number first.';
+      });
+      BuddyVoice.instance.say(result.hasEnoughInk
+          ? (result.verdict == TraceVerdict.close
+              ? 'Try again.'
+              : "Let's try again.")
+          : 'Count, then trace.');
       return;
     }
+
     _traced.add(_number);
     await widget.progress.markTracedNumber(_number);
     if (!mounted) return;
+    setState(() => _feedback = null);
     BuddyController.instance.celebrateWin('Good job!');
     showDialog<void>(
       context: context,
@@ -217,6 +264,7 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
                                     final box =
                                         context.findRenderObject() as RenderBox;
                                     setState(() {
+                                      _feedback = null;
                                       _strokeStarts.add(_points.length);
                                       _points
                                           .add(box.globalToLocal(d.globalPosition));
@@ -245,6 +293,19 @@ class _NumberTraceScreenState extends State<NumberTraceScreen> {
                         ],
                       ),
                     ),
+                    if (_feedback != null) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        _feedback!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.3,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primaryDark,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 12),
                     Row(children: [
                       Expanded(
