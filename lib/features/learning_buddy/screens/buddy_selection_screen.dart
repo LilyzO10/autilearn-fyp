@@ -26,7 +26,6 @@ class _BuddySelectionScreenState extends State<BuddySelectionScreen> {
   Widget build(BuildContext context) {
     final c = widget.controller ?? BuddyController.instance;
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text('Choose your buddy',
             style: TextStyle(fontWeight: FontWeight.w900)),

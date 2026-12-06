@@ -63,6 +63,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/images/van_gogh_night.webp
     - assets/ui/
     - assets/alphabet_letters/
     - assets/learning_elements/

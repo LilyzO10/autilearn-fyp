@@ -112,7 +112,6 @@ class _NumberGuessScreenState extends State<NumberGuessScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text('How Many?',
             style: TextStyle(fontWeight: FontWeight.w900)),

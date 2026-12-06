@@ -56,9 +56,7 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
   Widget build(BuildContext context) {
     final completed = _seen.length.clamp(0, items.length);
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Alphabet',
@@ -414,9 +412,7 @@ class _AlphabetGroupScreenState extends State<AlphabetGroupScreen> {
     final word = item[1];
     final picture = item[2];
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,
         title: Text(
           widget.group.title,

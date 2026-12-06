@@ -98,7 +98,6 @@ class ProfilePerformanceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Performance')),
       body: ListView(
         padding: const EdgeInsets.all(18),
@@ -162,7 +161,6 @@ class ModulePerformanceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(title: Text(module.title)),
       body: ListView(
         padding: const EdgeInsets.all(18),
@@ -221,7 +219,6 @@ class ActivityPerformanceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(title: Text(activity.title)),
       body: ListView(
         padding: const EdgeInsets.all(18),

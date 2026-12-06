@@ -137,7 +137,6 @@ class _ModuleHubScreenState extends State<ModuleHubScreen> {
   Widget build(BuildContext context) {
     final progressFraction = _seen / _total;
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(title: Text(title, style: const TextStyle(fontWeight: FontWeight.w900))),
       body: SafeArea(
         child: Center(

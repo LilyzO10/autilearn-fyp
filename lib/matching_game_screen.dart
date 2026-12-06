@@ -111,7 +111,6 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text('Matching Game',
             style: TextStyle(fontWeight: FontWeight.w900)),

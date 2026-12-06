@@ -11,6 +11,7 @@ import 'features/learning_buddy/screens/buddy_selection_screen.dart';
 import 'features/learning_buddy/widgets/buddy_avatar.dart';
 import 'profile_performance_screen.dart';
 import 'widgets/autilearn_components.dart';
+import 'widgets/starry_home_scene.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -87,7 +88,6 @@ class AutiLearnLandingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -276,7 +276,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedNavigation = 0;
 
-  static const _background = AppColors.background;
   static const _ink = AppColors.text;
   static const _muted = AppColors.mutedText;
 
@@ -565,7 +564,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _background,
       body: SafeArea(
         child: IndexedStack(
           index: _selectedNavigation,
@@ -603,77 +601,102 @@ class _BrandHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 920),
-        child: Padding(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final sceneHeight =
+            (constraints.maxHeight * .56).clamp(230.0, 410.0).toDouble();
+        return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
-          child: Column(
-            children: [
-              Expanded(
-                child: Center(
-                  child: Container(
-                    width: double.infinity,
-                    constraints: const BoxConstraints(maxHeight: 390),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(30),
-                      border: Border.all(color: const Color(0xFFE4E9FA)),
-                      boxShadow: const [
-                        BoxShadow(
-                            color: Color(0x102F477A),
-                            blurRadius: 22,
-                            offset: Offset(0, 8)),
-                      ],
-                    ),
-                    child: Semantics(
-                      label: 'AutiLearn animated title',
-                      image: true,
-                      child: Image.asset(
-                        'assets/ui/autilearn_title_korean.gif',
-                        fit: BoxFit.contain,
-                        gaplessPlayback: true,
-                        errorBuilder: (context, error, stackTrace) =>
-                            const Center(
-                          child: Text(
-                            'AutiLearn',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                color: AppColors.primaryDark,
-                                fontSize: 42,
-                                fontWeight: FontWeight.w900),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight:
+                  (constraints.maxHeight - 42)
+                      .clamp(0.0, double.infinity)
+                      .toDouble(),
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 920),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: sceneHeight,
+                      width: double.infinity,
+                      child: StarryHomeScene(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(22, 24, 22, 42),
+                          child: Center(
+                            child: Container(
+                              constraints: const BoxConstraints(
+                                maxWidth: 360,
+                                maxHeight: 190,
+                              ),
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF8F2E2),
+                                borderRadius: BorderRadius.circular(26),
+                                border: Border.all(
+                                  color: const Color(0xFFF0DDAE),
+                                  width: 1.5,
+                                ),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Color(0x30202D44),
+                                    blurRadius: 18,
+                                    offset: Offset(0, 8),
+                                  ),
+                                ],
+                              ),
+                              child: Semantics(
+                                label: 'AutiLearn animated title',
+                                image: true,
+                                child: Image.asset(
+                                  'assets/ui/autilearn_title_korean.gif',
+                                  fit: BoxFit.contain,
+                                  gaplessPlayback: true,
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      const Center(
+                                    child: Text(
+                                      'AutiLearn',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        color: Color(0xFF2C4263),
+                                        fontSize: 42,
+                                        fontWeight: FontWeight.w900,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'A little space. A bright beginning.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Color(0xFF455675),
+                        fontSize: 16,
+                        height: 1.35,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    SizedBox(
+                      width: 250,
+                      child: StarryBeginButton(onPressed: onStart),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 12),
-              const Text(
-                'A little space. A bright beginning.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    color: AppColors.mutedText,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 22),
-              SizedBox(
-                width: 230,
-                child: AutiButton(
-                  label: 'PLAY',
-                  icon: Icons.play_arrow_rounded,
-                  height: 60,
-                  style: AutiButtonStyle.yellow,
-                  onPressed: onStart,
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

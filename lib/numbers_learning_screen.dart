@@ -57,7 +57,6 @@ class _NumbersLearningScreenState extends State<NumbersLearningScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Meet the Numbers')),
       body: SafeArea(
         child: Center(

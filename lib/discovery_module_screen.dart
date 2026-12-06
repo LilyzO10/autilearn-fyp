@@ -192,7 +192,6 @@ class _DiscoveryModuleScreenState extends State<DiscoveryModuleScreen> {
   Widget build(BuildContext context) {
     final progress = switch (_stage) { 0 => 0.0, 1 => (_learnIndex + 1) / _items.length * .55, 2 => .65 + (_questionIndex + 1) * .15, _ => 1.0 };
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(_title, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
         actions: [

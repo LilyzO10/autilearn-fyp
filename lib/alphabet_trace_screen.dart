@@ -164,7 +164,6 @@ class _AlphabetTraceScreenState extends State<AlphabetTraceScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Trace & Write')),
       body: SafeArea(
         child: Center(

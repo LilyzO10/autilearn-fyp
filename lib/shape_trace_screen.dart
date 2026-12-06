@@ -151,7 +151,6 @@ class _ShapeTraceScreenState extends State<ShapeTraceScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text(
           'Trace Shapes',
