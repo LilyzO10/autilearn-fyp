@@ -177,6 +177,11 @@ class _NumbersScreenState extends State<NumbersScreen> {
       _msg = 'You did it! You earned $stars ${stars == 1 ? 'star' : 'stars'}!';
     });
     BuddyVoice.instance.say('All done!');
+    await widget.progress.recordPerformanceTrial(
+      ProgressRepository.countKey,
+      correct: _firstTry,
+      total: totalRounds,
+    );
     await widget.progress.awardStars(LearningModule.numbers, stars);
   }
 

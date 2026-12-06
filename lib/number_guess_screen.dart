@@ -94,7 +94,7 @@ class _NumberGuessScreenState extends State<NumberGuessScreen> {
         .explainStepByStep(_question, 'You chose $value.');
   }
 
-  void _next() {
+  Future<void> _next() async {
     if (_round < _total - 1) {
       setState(() { _round++; _newRound(); });
       BuddyVoice.instance.say(_question);
@@ -102,6 +102,11 @@ class _NumberGuessScreenState extends State<NumberGuessScreen> {
     }
     setState(() => _finished = true);
     BuddyVoice.instance.say('All done!');
+    await widget.progress.recordPerformanceTrial(
+      ProgressRepository.numberGuessKey,
+      correct: _firstTry,
+      total: _total,
+    );
   }
 
   @override

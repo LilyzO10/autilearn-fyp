@@ -61,16 +61,14 @@ void main() {
       await repo.setSeen(LearningModule.alphabet, {'A'});
       expect(repo.starsForSeen(LearningModule.alphabet), 1);
 
-      await repo.setSeen(
-        LearningModule.alphabet,
-        {for (var i = 0; i < 13; i++) String.fromCharCode(65 + i)},
-      );
+      await repo.setSeen(LearningModule.alphabet, {
+        for (var i = 0; i < 13; i++) String.fromCharCode(65 + i),
+      });
       expect(repo.starsForSeen(LearningModule.alphabet), 2);
 
-      await repo.setSeen(
-        LearningModule.alphabet,
-        {for (var i = 0; i < 26; i++) String.fromCharCode(65 + i)},
-      );
+      await repo.setSeen(LearningModule.alphabet, {
+        for (var i = 0; i < 26; i++) String.fromCharCode(65 + i),
+      });
       expect(repo.starsForSeen(LearningModule.alphabet), 3);
     });
   });
@@ -92,7 +90,13 @@ void main() {
 
     test('practice unlocks only at full coverage', () async {
       final repo = buildRepo();
-      await repo.setSeen(LearningModule.shapesColours, {'a', 'b', 'c', 'd', 'e'});
+      await repo.setSeen(LearningModule.shapesColours, {
+        'a',
+        'b',
+        'c',
+        'd',
+        'e',
+      });
       expect(repo.isPracticeUnlocked(LearningModule.shapesColours), isFalse);
 
       await repo.markSeen(LearningModule.shapesColours, 'f');
@@ -102,10 +106,9 @@ void main() {
     test('progress fraction is 0..1', () async {
       final repo = buildRepo();
       expect(repo.progressFraction(LearningModule.numbers), 0);
-      await repo.setSeen(
-        LearningModule.numbers,
-        {for (var i = 0; i <= 10; i++) '$i'},
-      );
+      await repo.setSeen(LearningModule.numbers, {
+        for (var i = 0; i <= 10; i++) '$i',
+      });
       expect(repo.progressFraction(LearningModule.numbers), 1);
     });
 
@@ -137,6 +140,66 @@ void main() {
       await repo.markTraced('A');
       await repo.markTraced('A');
       expect(repo.tracedLetters(), {'A'});
+    });
+  });
+
+  group('performance history', () {
+    test('stores accurate first-to-latest activity trials', () async {
+      final repo = buildRepo();
+      await repo.recordPerformanceTrial(
+        ProgressRepository.countKey,
+        correct: 1,
+        total: 5,
+      );
+      await repo.recordPerformanceTrial(
+        ProgressRepository.countKey,
+        correct: 4,
+        total: 5,
+      );
+
+      final trials = repo.performanceFor(ProgressRepository.countKey);
+      expect(trials, hasLength(2));
+      expect(trials.first.accuracy, 0.2);
+      expect(trials.last.accuracy, 0.8);
+      expect(trials.first.completedAt, isA<DateTime>());
+      expect(repo.performanceFor(ProgressRepository.matchingKey), isEmpty);
+    });
+
+    test('keeps the first and latest of bounded performance history', () async {
+      final repo = buildRepo();
+      for (var i = 0; i < ProgressRepository.maxPerformanceTrials + 2; i++) {
+        await repo.recordPerformanceTrial(
+          ProgressRepository.countKey,
+          correct: i % 2,
+          total: 1,
+        );
+      }
+
+      final trials = repo.performanceFor(ProgressRepository.countKey);
+      expect(trials, hasLength(ProgressRepository.maxPerformanceTrials));
+      expect(trials.first.correct, 0);
+      expect(trials.last.correct, 1);
+    });
+
+    test('rejects invalid scores and clears history with progress', () async {
+      final repo = buildRepo();
+      await expectLater(
+        repo.recordPerformanceTrial(
+          ProgressRepository.countKey,
+          correct: 2,
+          total: 1,
+        ),
+        throwsArgumentError,
+      );
+      await repo.recordPerformanceTrial(
+        ProgressRepository.countKey,
+        correct: 1,
+        total: 1,
+      );
+
+      await repo.resetProgress();
+
+      expect(repo.performanceFor(ProgressRepository.countKey), isEmpty);
     });
   });
 

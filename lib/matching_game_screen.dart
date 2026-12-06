@@ -39,6 +39,8 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
   int? _selectedLeft;
   bool _roundDone = false;
   bool _finished = false;
+  int _firstTryMatches = 0;
+  final Set<int> _incorrectlyTriedPairs = {};
 
   @override
   void initState() {
@@ -70,6 +72,7 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
     _dragPos = null;
     _selectedLeft = null;
     _roundDone = false;
+    _incorrectlyTriedPairs.clear();
   }
 
   void _tryMatch(int left, int right) {
@@ -78,17 +81,19 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
       setState(() {
         _matches[left] = right;
         _selectedLeft = null;
+        if (!_incorrectlyTriedPairs.contains(left)) _firstTryMatches++;
         if (_matches.length == 3) _roundDone = true;
       });
       BuddyController.instance.celebrateWin(
           _roundDone ? 'You matched them all.' : 'Good job!');
     } else {
+      _incorrectlyTriedPairs.add(left);
       setState(() => _selectedLeft = null);
       BuddyController.instance.say('Try again.', mood: BuddyMood.guiding);
     }
   }
 
-  void _next() {
+  Future<void> _next() async {
     if (_round < _totalRounds - 1) {
       setState(() { _round++; _newRound(); });
       BuddyController.instance.say("Let's match three more pairs.");
@@ -96,6 +101,11 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
     }
     setState(() => _finished = true);
     BuddyController.instance.say('All done!', mood: BuddyMood.celebrating);
+    await widget.progress.recordPerformanceTrial(
+      ProgressRepository.matchingKey,
+      correct: _firstTryMatches,
+      total: _totalRounds * 3,
+    );
   }
 
   @override
@@ -149,6 +159,7 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
                           icon: Icons.refresh_rounded,
                           onPressed: () => setState(() {
                                 _round = 0;
+                                _firstTryMatches = 0;
                                 _finished = false;
                                 _newRound();
                               })),

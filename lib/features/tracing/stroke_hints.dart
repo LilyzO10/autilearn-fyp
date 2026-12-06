@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Stroke order for every letter and digit, in a 0..100 box.
+/// Hand-authored letter and digit stroke order in a 0..100 box.
 ///
 /// These are the "how to write it" clues: each inner list is one stroke, drawn
 /// in order. They are hand-authored skeletons, not font outlines, so the
@@ -314,27 +314,6 @@ const Map<String, List<List<Offset>>> kStrokeHints = {
     [Offset(28, 14), Offset(74, 14)],
     [Offset(74, 14), Offset(44, 86)],
   ],
-  '8': [
-    [
-      Offset(50, 14),
-      Offset(36, 20),
-      Offset(36, 34),
-      Offset(50, 44),
-      Offset(66, 36),
-      Offset(66, 22),
-      Offset(50, 14),
-    ],
-    [
-      Offset(50, 44),
-      Offset(34, 54),
-      Offset(32, 72),
-      Offset(46, 84),
-      Offset(62, 80),
-      Offset(70, 66),
-      Offset(60, 50),
-      Offset(50, 44),
-    ],
-  ],
   '10': [
     [Offset(20, 26), Offset(28, 14)],
     [Offset(28, 14), Offset(28, 86)],
@@ -371,8 +350,48 @@ const Map<String, List<List<Offset>>> kStrokeHints = {
   ],
 };
 
+final List<List<Offset>> _eightStrokeHints = [
+  _sampleCubicPath([
+    [Offset(50, 12), Offset(36, 12), Offset(26, 20), Offset(26, 31)],
+    [Offset(26, 31), Offset(26, 42), Offset(36, 50), Offset(50, 50)],
+    [Offset(50, 50), Offset(64, 50), Offset(74, 42), Offset(74, 31)],
+    [Offset(74, 31), Offset(74, 20), Offset(64, 12), Offset(50, 12)],
+  ]),
+  _sampleCubicPath([
+    [Offset(50, 50), Offset(36, 50), Offset(24, 60), Offset(24, 72)],
+    [Offset(24, 72), Offset(24, 84), Offset(36, 88), Offset(50, 88)],
+    [Offset(50, 88), Offset(64, 88), Offset(76, 84), Offset(76, 72)],
+    [Offset(76, 72), Offset(76, 60), Offset(64, 50), Offset(50, 50)],
+  ]),
+];
+
+List<Offset> _sampleCubicPath(
+  List<List<Offset>> curves, {
+  int stepsPerCurve = 16,
+}) {
+  final points = <Offset>[];
+  for (final curve in curves) {
+    final start = curve[0];
+    final control1 = curve[1];
+    final control2 = curve[2];
+    final end = curve[3];
+    for (var step = points.isEmpty ? 0 : 1; step <= stepsPerCurve; step++) {
+      final t = step / stepsPerCurve;
+      final inverse = 1 - t;
+      points.add(
+        start * (inverse * inverse * inverse) +
+            control1 * (3 * inverse * inverse * t) +
+            control2 * (3 * inverse * t * t) +
+            end * (t * t * t),
+      );
+    }
+  }
+  return points;
+}
+
 /// One symbol's strokes, or null when the symbol has no clue yet.
-List<List<Offset>>? strokesFor(String symbol) => kStrokeHints[symbol];
+List<List<Offset>>? strokesFor(String symbol) =>
+    symbol == '8' ? _eightStrokeHints : kStrokeHints[symbol];
 
 /// Paints a dotted "start here" clue over the pale guide.
 class StrokeHintPainter extends CustomPainter {
@@ -404,8 +423,8 @@ class StrokeHintPainter extends CustomPainter {
       1.0,
     );
     final dots = Paint()..color = colour;
-    const dotSpacing = 4.5;
-    const dotRadius = 1.25;
+    const dotSpacing = 3.0;
+    const dotRadius = 1.0;
 
     for (var i = 0; i <= current; i++) {
       final stroke = strokes[i];

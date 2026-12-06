@@ -137,6 +137,44 @@ class ProgressRepository {
   static const String traceNumbersKey = 'trace_numbers';
   static const String countKey = 'count';
   static const String matchingKey = 'matching';
+  static const String numberGuessKey = 'number_guess';
+  static const String shapesQuizKey = 'shapes_quiz';
+  static const String animalsQuizKey = 'animals_quiz';
+  static const String shapeTraceKey = 'trace_shapes';
+
+  static const int maxPerformanceTrials = 20;
+
+  List<PerformanceTrial> performanceFor(String activity) => _store
+      .getStringList('performance_$activity')
+      .map(PerformanceTrial.decode)
+      .whereType<PerformanceTrial>()
+      .toList();
+
+  /// Stores the first-try score for one completed activity run.
+  Future<void> recordPerformanceTrial(
+    String activity, {
+    required int correct,
+    required int total,
+  }) async {
+    if (total <= 0 || correct < 0 || correct > total) {
+      throw ArgumentError(
+        'Performance score must satisfy 0 <= correct <= total and total > 0.',
+      );
+    }
+
+    final trials = [..._store.getStringList('performance_$activity')];
+    while (trials.length >= maxPerformanceTrials) {
+      trials.removeAt(trials.length > 1 ? 1 : 0);
+    }
+    trials.add(
+      PerformanceTrial(
+        correct: correct,
+        total: total,
+        completedAt: DateTime.now(),
+      ).encode(),
+    );
+    await _store.setStringList('performance_$activity', trials);
+  }
 
   int levelFor(String activity) =>
       _store.getInt('level_$activity', 1).clamp(1, 2);
@@ -254,10 +292,15 @@ class ProgressRepository {
       traceNumbersKey,
       countKey,
       matchingKey,
+      numberGuessKey,
+      shapesQuizKey,
+      animalsQuizKey,
+      shapeTraceKey,
     ]) {
       await _store.remove('attempts_$activity');
       await _store.remove('level_$activity');
       await _store.remove('since_$activity');
+      await _store.remove('performance_$activity');
     }
   }
 
@@ -283,6 +326,43 @@ class ProgressRepository {
         _updatedKey(module),
         DateTime.now().toIso8601String(),
       );
+}
+
+class PerformanceTrial {
+  const PerformanceTrial({
+    required this.correct,
+    required this.total,
+    required this.completedAt,
+  });
+
+  final int correct;
+  final int total;
+  final DateTime completedAt;
+
+  double get accuracy => correct / total;
+
+  String encode() => '$correct|$total|${completedAt.toIso8601String()}';
+
+  static PerformanceTrial? decode(String raw) {
+    final parts = raw.split('|');
+    if (parts.length != 3) return null;
+    final correct = int.tryParse(parts[0]);
+    final total = int.tryParse(parts[1]);
+    final completedAt = DateTime.tryParse(parts[2]);
+    if (correct == null ||
+        total == null ||
+        total <= 0 ||
+        correct < 0 ||
+        correct > total ||
+        completedAt == null) {
+      return null;
+    }
+    return PerformanceTrial(
+      correct: correct,
+      total: total,
+      completedAt: completedAt,
+    );
+  }
 }
 
 class ChildProfile {

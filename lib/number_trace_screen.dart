@@ -49,6 +49,7 @@ class _NumberTraceScreenState extends State<NumberTraceScreen>
   late Set<int> _traced;
   String? _feedback;
   bool _checking = false;
+  bool _performanceRecorded = false;
   int _retries = 0;
   late int _level;
   late final AnimationController _hint;
@@ -86,6 +87,7 @@ class _NumberTraceScreenState extends State<NumberTraceScreen>
       _points.clear();
       _strokeStarts.clear();
       _feedback = null;
+      _performanceRecorded = false;
       _retries = 0;
     });
     _hint.forward(from: 0);
@@ -123,6 +125,14 @@ class _NumberTraceScreenState extends State<NumberTraceScreen>
     );
     if (!mounted) return;
     setState(() => _checking = false);
+    if (!_performanceRecorded) {
+      _performanceRecorded = true;
+      await widget.progress.recordPerformanceTrial(
+        ProgressRepository.traceNumbersKey,
+        correct: result.verdict == TraceVerdict.great ? 1 : 0,
+        total: 1,
+      );
+    }
 
     await widget.progress.recordAttempt(
       ProgressRepository.traceNumbersKey,

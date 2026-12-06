@@ -9,6 +9,7 @@ import 'features/learning_buddy/controllers/buddy_controller.dart';
 import 'features/learning_buddy/models/buddy_kind.dart';
 import 'features/learning_buddy/screens/buddy_selection_screen.dart';
 import 'features/learning_buddy/widgets/buddy_avatar.dart';
+import 'profile_performance_screen.dart';
 import 'widgets/autilearn_components.dart';
 
 void main() async {
@@ -919,6 +920,75 @@ class _ProfileView extends StatelessWidget {
                   '${progress.seenCount(LearningModule.animals)} / 7 animals',
               extra: 'Picture quiz',
               stars: progress.starsFor(LearningModule.animals),
+            ),
+            const SizedBox(height: 14),
+            Material(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              child: InkWell(
+                key: const ValueKey('open-profile-performance'),
+                borderRadius: BorderRadius.circular(20),
+                onTap: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        ProfilePerformanceScreen(progress: progress),
+                  ),
+                ),
+                child: Container(
+                  padding: const EdgeInsets.all(15),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: AppColors.primary.withValues(alpha: .2),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: const BoxDecoration(
+                          color: AppColors.softBlue,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.insights_rounded,
+                          color: AppColors.primaryDark,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Performance',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.text,
+                              ),
+                            ),
+                            SizedBox(height: 3),
+                            Text(
+                              'Compare activity results by module.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.mutedText,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right_rounded,
+                        color: AppColors.primaryDark,
+                        size: 25,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
             const SizedBox(height: 22),
             AutiButton(

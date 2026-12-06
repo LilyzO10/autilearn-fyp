@@ -1,17 +1,18 @@
 import 'package:autilearn/data/progress_repository.dart';
 import 'package:autilearn/data/progress_store.dart';
 import 'package:autilearn/main.dart';
+import 'package:autilearn/module_hub_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 ProgressRepository seeded([Map<String, Object?>? extra]) => ProgressRepository(
-      MemoryProgressStore({
-        'child_id': 'child_1',
-        'child_name': 'Mina Park',
-        'avatar': '🦊',
-        ...?extra,
-      }),
-    );
+  MemoryProgressStore({
+    'child_id': 'child_1',
+    'child_name': 'Mina Park',
+    'avatar': '🦊',
+    ...?extra,
+  }),
+);
 
 /// The app opens on the animated landing screen, so every dashboard test
 /// starts by pressing PLAY.
@@ -43,8 +44,9 @@ void useTallScreen(WidgetTester tester) {
 }
 
 void main() {
-  testWidgets('the home tab shows the animated AutiLearn brand page',
-      (tester) async {
+  testWidgets('the home tab shows the animated AutiLearn brand page', (
+    tester,
+  ) async {
     await tester.pumpWidget(AutiLearnApp(progress: seeded()));
     await settle(tester);
     await tester.tap(find.byIcon(Icons.play_arrow_rounded));
@@ -69,10 +71,7 @@ void main() {
   });
 
   testWidgets('shows earned stars on the dashboard', (tester) async {
-    await pumpToHome(
-      tester,
-      seeded({'stars_Alphabet': 3, 'stars_Numbers': 2}),
-    );
+    await pumpToHome(tester, seeded({'stars_Alphabet': 3, 'stars_Numbers': 2}));
 
     expect(find.text('You have collected 5 stars.'), findsOneWidget);
     expect(find.text('3 stars'), findsOneWidget);
@@ -89,8 +88,72 @@ void main() {
     expect(find.textContaining('Learn A–Z'), findsOneWidget);
   });
 
-  testWidgets('practice stays locked until every lesson is seen',
-      (tester) async {
+  testWidgets('the number module omits the Write Numbers submodule', (
+    tester,
+  ) async {
+    useTallScreen(tester);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ModuleHubScreen(progress: seeded(), kind: ModuleHubKind.numbers),
+      ),
+    );
+    await settle(tester);
+
+    expect(find.textContaining('Write Numbers'), findsNothing);
+    expect(find.textContaining('How Many?'), findsOneWidget);
+    expect(find.textContaining('Matching Game'), findsOneWidget);
+  });
+
+  testWidgets('profile performance is nested by module and activity', (
+    tester,
+  ) async {
+    useTallScreen(tester);
+    final progress = seeded();
+    await progress.recordPerformanceTrial(
+      ProgressRepository.countKey,
+      correct: 1,
+      total: 5,
+    );
+    await progress.recordPerformanceTrial(
+      ProgressRepository.countKey,
+      correct: 3,
+      total: 5,
+    );
+    await progress.recordPerformanceTrial(
+      ProgressRepository.countKey,
+      correct: 4,
+      total: 5,
+    );
+    await pumpToHome(tester, progress);
+    await tester.tap(find.text('Profile'));
+    await settle(tester);
+
+    expect(
+      find.byKey(const ValueKey('open-profile-performance')),
+      findsOneWidget,
+    );
+    expect(find.text('Counting Fruits'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('open-profile-performance')));
+    await settle(tester);
+
+    expect(find.text('Choose a module'), findsOneWidget);
+    expect(find.text('Counting Fruits'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('performance-module-Numbers')));
+    await settle(tester);
+
+    expect(find.text('Choose an activity'), findsOneWidget);
+    expect(find.text('3 trials'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('performance-activity-count')));
+    await settle(tester);
+
+    expect(find.text('Counting Fruits'), findsOneWidget);
+    expect(find.text('3 trials'), findsOneWidget);
+    expect(find.text('First 20%  →  Latest 80%'), findsOneWidget);
+  });
+
+  testWidgets('practice stays locked until every lesson is seen', (
+    tester,
+  ) async {
     useTallScreen(tester);
     await pumpToHome(tester, seeded());
     await tester.tap(find.text('Animals'));
@@ -100,14 +163,21 @@ void main() {
     expect(find.text('0 / 7'), findsOneWidget);
   });
 
-  testWidgets('practice unlocks and reports progress when complete',
-      (tester) async {
+  testWidgets('practice unlocks and reports progress when complete', (
+    tester,
+  ) async {
     useTallScreen(tester);
     await pumpToHome(
       tester,
       seeded({
         'seen_Animals': [
-          'Panda', 'Lion', 'Elephant', 'Fish', 'Bird', 'Cat', 'Dog',
+          'Panda',
+          'Lion',
+          'Elephant',
+          'Fish',
+          'Bird',
+          'Cat',
+          'Dog',
         ],
       }),
     );

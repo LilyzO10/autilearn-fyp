@@ -39,6 +39,7 @@ class _DiscoveryModuleScreenState extends State<DiscoveryModuleScreen> {
   bool _correct = false;
   int _firstTry = 0;
   int _attempts = 0;
+  bool _finishing = false;
   final Set<String> _learned = {};
 
   bool get _isShapes => widget.kind == DiscoveryKind.shapes;
@@ -111,6 +112,7 @@ class _DiscoveryModuleScreenState extends State<DiscoveryModuleScreen> {
       _checked = false;
       _attempts = 0;
       _firstTry = 0;
+      _finishing = false;
     });
     _speak(_items.first.description);
   }
@@ -162,7 +164,16 @@ class _DiscoveryModuleScreenState extends State<DiscoveryModuleScreen> {
   }
 
   Future<void> _finish() async {
+    if (_finishing) return;
+    _finishing = true;
     final stars = _firstTry >= 2 ? 3 : (_firstTry == 1 ? 2 : 1);
+    await widget.progress.recordPerformanceTrial(
+      _isShapes
+          ? ProgressRepository.shapesQuizKey
+          : ProgressRepository.animalsQuizKey,
+      correct: _firstTry,
+      total: 2,
+    );
     await widget.progress.awardStars(_module, stars);
     if (!mounted) return;
     setState(() => _stage = 3);
@@ -173,7 +184,6 @@ class _DiscoveryModuleScreenState extends State<DiscoveryModuleScreen> {
     setState(() {
       _selected = null;
       _checked = false;
-      _attempts = 0;
     });
     _speak(_instruction);
   }

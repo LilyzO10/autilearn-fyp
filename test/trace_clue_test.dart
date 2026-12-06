@@ -37,6 +37,16 @@ void main() {
     }
   });
 
+  test('the number 8 clue uses two detailed rounded loops', () {
+    final strokes = strokesFor('8')!;
+
+    expect(strokes, hasLength(2));
+    for (final stroke in strokes) {
+      expect(stroke, hasLength(greaterThan(60)));
+      expect(stroke.first, stroke.last);
+    }
+  });
+
   testWidgets('the first level shows the stroke clue', (tester) async {
     final repo = ProgressRepository(MemoryProgressStore());
     await tester.pumpWidget(

@@ -5,7 +5,6 @@ import 'alphabet_trace_screen.dart';
 import 'data/progress_repository.dart';
 import 'numbers_learning_screen.dart';
 import 'numbers_screen.dart';
-import 'number_trace_screen.dart';
 import 'number_guess_screen.dart';
 import 'matching_game_screen.dart';
 import 'shape_trace_screen.dart';
@@ -88,12 +87,6 @@ class _ModuleHubScreenState extends State<ModuleHubScreen> {
       ModuleHubKind.animals => DiscoveryModuleScreen(progress: progress, kind: DiscoveryKind.animals, initialStage: 2),
     };
     await Navigator.push(context, MaterialPageRoute(builder: (_) => page));
-    if (mounted) setState(() {});
-  }
-
-  Future<void> _openNumberTrace(BuildContext context) async {
-    await Navigator.push(context,
-        MaterialPageRoute(builder: (_) => NumberTraceScreen(progress: progress)));
     if (mounted) setState(() {});
   }
 
@@ -199,21 +192,14 @@ class _ModuleHubScreenState extends State<ModuleHubScreen> {
                 if (kind == ModuleHubKind.numbers) ...[
                   Center(child: Container(width: 3, height: 24,
                     decoration: BoxDecoration(color: _accent.withValues(alpha: .35), borderRadius: BorderRadius.circular(5)))),
-                  _JourneyCard(number: '03', title: 'Write Numbers',
-                    description: 'Trace 0 to 10. Each card shows the same number of fruit.',
-                    icon: Icons.draw_rounded, accent: _accent, surface: _surface,
-                    status: 'Practise writing', enabled: true,
-                    onTap: () => _openNumberTrace(context)),
-                  Center(child: Container(width: 3, height: 24,
-                    decoration: BoxDecoration(color: _accent.withValues(alpha: .35), borderRadius: BorderRadius.circular(5)))),
-                  _JourneyCard(number: '04', title: 'How Many?',
+                  _JourneyCard(number: '03', title: 'How Many?',
                     description: 'Look at the fruit and choose the right number.',
                     icon: Icons.quiz_rounded, accent: _accent, surface: _surface,
                     status: 'Three gentle choices', enabled: true,
                     onTap: () => _openNumberGuess(context)),
                   Center(child: Container(width: 3, height: 24,
                     decoration: BoxDecoration(color: _accent.withValues(alpha: .35), borderRadius: BorderRadius.circular(5)))),
-                  _JourneyCard(number: '05', title: 'Matching Game',
+                  _JourneyCard(number: '04', title: 'Matching Game',
                     description: 'Draw a line from a number to the same number of fruit.',
                     icon: Icons.gesture_rounded, accent: _accent, surface: _surface,
                     status: 'Two rounds of three pairs', enabled: true,

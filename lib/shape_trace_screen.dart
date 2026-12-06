@@ -30,6 +30,7 @@ class _ShapeTraceScreenState extends State<ShapeTraceScreen>
   late Set<String> _traced;
   String? _feedback;
   bool _checking = false;
+  bool _performanceRecorded = false;
   late final AnimationController _hint;
 
   @override
@@ -60,6 +61,7 @@ class _ShapeTraceScreenState extends State<ShapeTraceScreen>
       _points.clear();
       _strokeStarts.clear();
       _feedback = null;
+      _performanceRecorded = false;
     });
     _hint.forward(from: 0);
     BuddyController.instance.setMessage(
@@ -97,6 +99,14 @@ class _ShapeTraceScreenState extends State<ShapeTraceScreen>
     );
     if (!mounted) return;
     setState(() => _checking = false);
+    if (!_performanceRecorded) {
+      _performanceRecorded = true;
+      await widget.progress.recordPerformanceTrial(
+        ProgressRepository.shapeTraceKey,
+        correct: result.verdict == TraceVerdict.great ? 1 : 0,
+        total: 1,
+      );
+    }
 
     if (result.verdict != TraceVerdict.great) {
       setState(() {
