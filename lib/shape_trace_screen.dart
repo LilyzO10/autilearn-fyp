@@ -9,6 +9,7 @@ import 'features/recognition/models/shape_templates.dart';
 import 'features/recognition/models/stroke_data.dart';
 import 'features/recognition/models/trace_result.dart';
 import 'features/recognition/services/trace_evaluator.dart';
+import 'features/tracing/stroke_hints.dart';
 import 'widgets/autilearn_components.dart';
 
 /// Trace the six shapes. Uses the same on-device matcher as letters and
@@ -21,25 +22,34 @@ class ShapeTraceScreen extends StatefulWidget {
   State<ShapeTraceScreen> createState() => _ShapeTraceScreenState();
 }
 
-class _ShapeTraceScreenState extends State<ShapeTraceScreen> {
+class _ShapeTraceScreenState extends State<ShapeTraceScreen>
+    with SingleTickerProviderStateMixin {
   TraceShape _shape = TraceShape.circle;
   final List<Offset> _points = [];
   final List<int> _strokeStarts = [];
   late Set<String> _traced;
   String? _feedback;
   bool _checking = false;
+  late final AnimationController _hint;
 
   @override
   void initState() {
     super.initState();
     _traced = widget.progress.tracedShapes();
+    _hint = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2600),
+    )..forward();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      BuddyController.instance.setMessage('Trace the ${_shape.label.toLowerCase()}.');
+      BuddyController.instance.setMessage(
+        'Trace the ${_shape.label.toLowerCase()}.',
+      );
     });
   }
 
   @override
   void dispose() {
+    _hint.dispose();
     BuddyVoice.instance.stop();
     super.dispose();
   }
@@ -51,22 +61,29 @@ class _ShapeTraceScreenState extends State<ShapeTraceScreen> {
       _strokeStarts.clear();
       _feedback = null;
     });
-    BuddyController.instance.setMessage('Trace the ${shape.label.toLowerCase()}.');
+    _hint.forward(from: 0);
+    BuddyController.instance.setMessage(
+      'Trace the ${shape.label.toLowerCase()}.',
+    );
     BuddyVoice.instance.say('Draw a line.');
   }
 
-  void _clear() => setState(() {
-        _points.clear();
-        _strokeStarts.clear();
-        _feedback = null;
-      });
+  void _clear() {
+    setState(() {
+      _points.clear();
+      _strokeStarts.clear();
+      _feedback = null;
+    });
+    _hint.forward(from: 0);
+  }
 
   DrawingData _drawing() {
     final strokes = <List<Offset>>[];
     for (var i = 0; i < _strokeStarts.length; i++) {
       final start = _strokeStarts[i];
-      final end =
-          i + 1 < _strokeStarts.length ? _strokeStarts[i + 1] : _points.length;
+      final end = i + 1 < _strokeStarts.length
+          ? _strokeStarts[i + 1]
+          : _points.length;
       if (end > start) strokes.add(_points.sublist(start, end));
     }
     return DrawingData(strokes);
@@ -85,15 +102,17 @@ class _ShapeTraceScreenState extends State<ShapeTraceScreen> {
       setState(() {
         _feedback = result.hasEnoughInk
             ? (result.verdict == TraceVerdict.close
-                ? 'Almost. Stay on the pale line.'
-                : "Let's try again. Slowly.")
+                  ? 'Almost. Stay on the pale line.'
+                  : "Let's try again. Slowly.")
             : 'Draw the whole shape first.';
       });
-      BuddyVoice.instance.say(result.hasEnoughInk
-          ? (result.verdict == TraceVerdict.close
-              ? 'Try again.'
-              : "Let's try again.")
-          : 'Draw a line.');
+      BuddyVoice.instance.say(
+        result.hasEnoughInk
+            ? (result.verdict == TraceVerdict.close
+                  ? 'Try again.'
+                  : "Let's try again.")
+            : 'Draw a line.',
+      );
       return;
     }
 
@@ -124,8 +143,10 @@ class _ShapeTraceScreenState extends State<ShapeTraceScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Trace Shapes',
-            style: TextStyle(fontWeight: FontWeight.w900)),
+        title: const Text(
+          'Trace Shapes',
+          style: TextStyle(fontWeight: FontWeight.w900),
+        ),
       ),
       body: SafeArea(
         child: Center(
@@ -142,11 +163,14 @@ class _ShapeTraceScreenState extends State<ShapeTraceScreen> {
                 const SizedBox(height: 12),
                 const BuddyPanel(),
                 const SizedBox(height: 14),
-                const Text('Choose a shape to trace',
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.text)),
+                const Text(
+                  'Choose a shape to trace',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.text,
+                  ),
+                ),
                 const SizedBox(height: 10),
                 Wrap(
                   spacing: 7,
@@ -165,87 +189,124 @@ class _ShapeTraceScreenState extends State<ShapeTraceScreen> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: AppColors.border)),
-                  child: Column(children: [
-                    Text('Trace the ${_shape.label.toLowerCase()}',
-                        style: const TextStyle(
-                            fontSize: 19,
-                            fontWeight: FontWeight.w900,
-                            color: AppColors.text)),
-                    const SizedBox(height: 5),
-                    const Text('Follow the pale outline with your finger.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            fontSize: 13, color: AppColors.mutedText)),
-                    const SizedBox(height: 12),
-                    AspectRatio(
-                      aspectRatio: 1,
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          return GestureDetector(
-                            onPanStart: (d) {
-                              final box =
-                                  context.findRenderObject() as RenderBox;
-                              setState(() {
-                                _feedback = null;
-                                _strokeStarts.add(_points.length);
-                                _points
-                                    .add(box.globalToLocal(d.globalPosition));
-                              });
-                            },
-                            onPanUpdate: (d) {
-                              final box =
-                                  context.findRenderObject() as RenderBox;
-                              setState(() => _points
-                                  .add(box.globalToLocal(d.globalPosition)));
-                            },
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(18),
-                              child: CustomPaint(
-                                painter: _ShapeTracePainter(
-                                    shape: _shape,
-                                    points: _points,
-                                    strokeStarts: _strokeStarts),
-                                child: const SizedBox.expand(),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                    if (_feedback != null) ...[
-                      const SizedBox(height: 8),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: Column(
+                    children: [
                       Text(
-                        _feedback!,
-                        textAlign: TextAlign.center,
+                        'Trace the ${_shape.label.toLowerCase()}',
                         style: const TextStyle(
-                          fontSize: 13,
-                          height: 1.3,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primaryDark,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.text,
                         ),
                       ),
+                      const SizedBox(height: 5),
+                      const Text(
+                        'Follow the pale outline with your finger.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: AppColors.mutedText,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      AspectRatio(
+                        aspectRatio: 1,
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            return GestureDetector(
+                              onPanStart: (d) {
+                                final box =
+                                    context.findRenderObject() as RenderBox;
+                                setState(() {
+                                  _feedback = null;
+                                  _strokeStarts.add(_points.length);
+                                  _points.add(
+                                    box.globalToLocal(d.globalPosition),
+                                  );
+                                });
+                              },
+                              onPanUpdate: (d) {
+                                final box =
+                                    context.findRenderObject() as RenderBox;
+                                setState(
+                                  () => _points.add(
+                                    box.globalToLocal(d.globalPosition),
+                                  ),
+                                );
+                              },
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(18),
+                                child: Stack(
+                                  fit: StackFit.expand,
+                                  children: [
+                                    CustomPaint(
+                                      painter: _ShapeTracePainter(
+                                        shape: _shape,
+                                        points: _points,
+                                        strokeStarts: _strokeStarts,
+                                      ),
+                                      child: const SizedBox.expand(),
+                                    ),
+                                    if (_points.isEmpty)
+                                      IgnorePointer(
+                                        child: AnimatedBuilder(
+                                          animation: _hint,
+                                          builder: (context, _) => CustomPaint(
+                                            painter: StrokeHintPainter(
+                                              strokes: shapeStroke(_shape),
+                                              progress: _hint.value,
+                                              coordinateSize: 64,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      if (_feedback != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          _feedback!,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            height: 1.3,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primaryDark,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: AutiButton(
+                              label: 'Clear',
+                              icon: Icons.refresh_rounded,
+                              style: AutiButtonStyle.secondary,
+                              onPressed: _clear,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: AutiButton(
+                              label: 'Check my practice',
+                              icon: Icons.check_rounded,
+                              onPressed: _check,
+                            ),
+                          ),
+                        ],
+                      ),
                     ],
-                    const SizedBox(height: 12),
-                    Row(children: [
-                      Expanded(
-                        child: AutiButton(
-                            label: 'Clear',
-                            icon: Icons.refresh_rounded,
-                            style: AutiButtonStyle.secondary,
-                            onPressed: _clear),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: AutiButton(
-                            label: 'Check my practice',
-                            icon: Icons.check_rounded,
-                            onPressed: _check),
-                      ),
-                    ]),
-                  ]),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 AutiAudioButton(
@@ -285,10 +346,12 @@ class _ShapeChip extends StatelessWidget {
           padding: EdgeInsets.zero,
           backgroundColor: active ? AppColors.softBlue : Colors.white,
           side: BorderSide(
-              color: active ? AppColors.primaryDark : AppColors.border,
-              width: active ? 2 : 1),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            color: active ? AppColors.primaryDark : AppColors.border,
+            width: active ? 2 : 1,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
         child: Stack(
           alignment: Alignment.center,
@@ -301,8 +364,11 @@ class _ShapeChip extends StatelessWidget {
               const Positioned(
                 right: 2,
                 bottom: 2,
-                child: Icon(Icons.check_circle_rounded,
-                    size: 12, color: AppColors.primaryDark),
+                child: Icon(
+                  Icons.check_circle_rounded,
+                  size: 12,
+                  color: AppColors.primaryDark,
+                ),
               ),
           ],
         ),
@@ -355,7 +421,10 @@ class _ShapeTracePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFFF5F7FF));
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = const Color(0xFFF5F7FF),
+    );
     final scale = size.shortestSide / 64;
 
     final guide = Path();
@@ -371,7 +440,7 @@ class _ShapeTracePainter extends CustomPainter {
       Paint()
         ..color = const Color(0xFFCBD5F5)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = size.shortestSide * 0.14
+        ..strokeWidth = size.shortestSide * 0.055
         ..strokeJoin = StrokeJoin.round
         ..strokeCap = StrokeCap.round,
     );
@@ -384,7 +453,9 @@ class _ShapeTracePainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
     for (var s = 0; s < strokeStarts.length; s++) {
       final start = strokeStarts[s];
-      final end = s + 1 < strokeStarts.length ? strokeStarts[s + 1] : points.length;
+      final end = s + 1 < strokeStarts.length
+          ? strokeStarts[s + 1]
+          : points.length;
       if (end - start < 2) continue;
       final path = Path()..moveTo(points[start].dx, points[start].dy);
       for (var i = start + 1; i < end; i++) {
